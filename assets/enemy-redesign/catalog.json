@@ -1,0 +1,529 @@
+{
+  "version": 1,
+  "tool": "built-in imagegen",
+  "jobs": [
+    {
+      "id": "region-heart",
+      "cols": 8,
+      "rows": 5,
+      "enemies": [
+        {
+          "id": "hollow-shade",
+          "name": "Hollow Shade",
+          "desc": "hooded violet shadow specter with a cracked porcelain face and curling smoky hands",
+          "row": 0,
+          "category": "monster",
+          "region": "hollow-shade"
+        },
+        {
+          "id": "hollow-hound",
+          "name": "Hollow Hound",
+          "desc": "gaunt dark indigo wolf with a hollow ivory rib cage and violet eyes",
+          "row": 1,
+          "category": "monster",
+          "region": "hollow-hound"
+        },
+        {
+          "id": "hollow-moth",
+          "name": "Hollow Moth",
+          "desc": "large midnight moth with ivory eye-pattern wings and a pale skull thorax",
+          "row": 2,
+          "category": "monster",
+          "region": "hollow-moth"
+        },
+        {
+          "id": "failed-experiment",
+          "name": "Failed Experiment",
+          "desc": "hulking stitched alchemical brute with mismatched armored limbs and cyan glass growths",
+          "row": 3,
+          "category": "monster",
+          "region": "failed-experiment"
+        },
+        {
+          "id": "siren-shade",
+          "name": "Siren Shade",
+          "desc": "elegant spectral singer in ragged violet robes with a cracked silver bell collar",
+          "row": 4,
+          "category": "monster",
+          "region": "siren-shade"
+        }
+      ],
+      "references": [
+        "assets/class-1-16bit-transparent.png"
+      ],
+      "prompt": "Create ONE landscape animation sprite atlas for FIVE distinct Heartland monsters, exactly EIGHT columns and FIVE rows (40 sprites total). Premium hand-crafted 16-bit fantasy RPG pixel art, matching the new Miracleborn heroes but with richer material shading, strong silhouettes, carefully clustered square pixels, crisp dark outlines, colored rim highlights and expressive poses. No painterly blur or smooth vector shapes. Full body and all weapons/wings/effects visible inside each cell. Absolutely transparent background alpha=0, no scenery, no ground shadows, no checkerboard, no labels, no text, no grid lines. All figures face RIGHT in three-quarter battle view. Consistent character proportions and pixel scale across frames. Generous transparent padding, no touching neighboring cells. Each row is a different creature; never mix rows. For EACH row, columns 1-2 are two subtly different idle breathing poses, columns 3-4 are attack anticipation then strong attack follow-through, columns 5-6 are hit recoil then recovering, columns 7-8 are collapsing then fully defeated lying down (specters dissolve into a low heap, moths fold wings on ground). All 8 columns are equally wide and all 5 rows equally high, spanning the whole image. Use a wide high-resolution canvas, ideally 2560x1600. Creature row descriptions TOP TO BOTTOM:\nRow 1: Hollow Shade: hooded violet shadow specter with a cracked porcelain face and curling smoky hands.\nRow 2: Hollow Hound: gaunt dark indigo wolf with a hollow ivory rib cage and violet eyes.\nRow 3: Hollow Moth: large midnight moth with ivory eye-pattern wings and a pale skull thorax.\nRow 4: Failed Experiment: hulking stitched alchemical brute with mismatched armored limbs and cyan glass growths.\nRow 5: Siren Shade: elegant spectral singer in ragged violet robes with a cracked silver bell collar.\nThe reference image is STYLE ONLY; do not draw the human heroes."
+    },
+    {
+      "id": "region-coast",
+      "cols": 8,
+      "rows": 5,
+      "enemies": [
+        {
+          "id": "brine-hollow",
+          "name": "Brine Hollow",
+          "desc": "drowned skeletal sailor encrusted with barnacles, teal seaweed and rusted cutlass",
+          "row": 0,
+          "category": "monster",
+          "region": "brine-hollow"
+        },
+        {
+          "id": "reef-crawler",
+          "name": "Reef Crawler",
+          "desc": "armored coral crab with turquoise shell and coral-orange giant claws",
+          "row": 1,
+          "category": "monster",
+          "region": "reef-crawler"
+        },
+        {
+          "id": "gull-wraith",
+          "name": "Gull Wraith",
+          "desc": "spectral seabird with ragged bone-white wings, teal spectral feathers and hooked beak",
+          "row": 2,
+          "category": "monster",
+          "region": "gull-wraith"
+        },
+        {
+          "id": "drowned-bellbuoy",
+          "name": "Drowned Bellbuoy",
+          "desc": "haunted brass bell buoy on chains and kelp tentacles with ghostly cyan light",
+          "row": 3,
+          "category": "monster",
+          "region": "drowned-bellbuoy"
+        },
+        {
+          "id": "tidewrack-experiment",
+          "name": "Tidewrack Experiment",
+          "desc": "hulking shipwreck crustacean hybrid of dark wet wood, coral and massive claw",
+          "row": 4,
+          "category": "monster",
+          "region": "tidewrack-experiment"
+        }
+      ],
+      "references": [
+        "assets/class-1-16bit-transparent.png"
+      ],
+      "prompt": "Create ONE landscape animation sprite atlas for FIVE distinct Coast monsters, exactly EIGHT columns and FIVE rows (40 sprites total). Premium hand-crafted 16-bit fantasy RPG pixel art, matching the new Miracleborn heroes but with richer material shading, strong silhouettes, carefully clustered square pixels, crisp dark outlines, colored rim highlights and expressive poses. No painterly blur or smooth vector shapes. Full body and all weapons/wings/effects visible inside each cell. Absolutely transparent background alpha=0, no scenery, no ground shadows, no checkerboard, no labels, no text, no grid lines. All figures face RIGHT in three-quarter battle view. Consistent character proportions and pixel scale across frames. Generous transparent padding, no touching neighboring cells. Each row is a different creature; never mix rows. For EACH row, columns 1-2 are two subtly different idle breathing poses, columns 3-4 are attack anticipation then strong attack follow-through, columns 5-6 are hit recoil then recovering, columns 7-8 are collapsing then fully defeated lying down (specters dissolve into a low heap, moths fold wings on ground). All 8 columns are equally wide and all 5 rows equally high, spanning the whole image. Use a wide high-resolution canvas, ideally 2560x1600. Creature row descriptions TOP TO BOTTOM:\nRow 1: Brine Hollow: drowned skeletal sailor encrusted with barnacles, teal seaweed and rusted cutlass.\nRow 2: Reef Crawler: armored coral crab with turquoise shell and coral-orange giant claws.\nRow 3: Gull Wraith: spectral seabird with ragged bone-white wings, teal spectral feathers and hooked beak.\nRow 4: Drowned Bellbuoy: haunted brass bell buoy on chains and kelp tentacles with ghostly cyan light.\nRow 5: Tidewrack Experiment: hulking shipwreck crustacean hybrid of dark wet wood, coral and massive claw.\nThe reference image is STYLE ONLY; do not draw the human heroes."
+    },
+    {
+      "id": "region-jungle",
+      "cols": 8,
+      "rows": 5,
+      "enemies": [
+        {
+          "id": "vine-hollow",
+          "name": "Vine Hollow",
+          "desc": "hollow wooden humanoid entwined with emerald vines, ivory mask and amber eyes",
+          "row": 0,
+          "category": "monster",
+          "region": "vine-hollow"
+        },
+        {
+          "id": "thornback-hound",
+          "name": "Thornback Hound",
+          "desc": "muscular moss-green jungle hound with wooden thorn armor along its back",
+          "row": 1,
+          "category": "monster",
+          "region": "thornback-hound"
+        },
+        {
+          "id": "orchid-mimic",
+          "name": "Orchid Mimic",
+          "desc": "predatory magenta orchid with toothed flower maw, leafy arms and root feet",
+          "row": 2,
+          "category": "monster",
+          "region": "orchid-mimic"
+        },
+        {
+          "id": "overgrown-experiment",
+          "name": "Overgrown Experiment",
+          "desc": "huge mossy alchemical construct with brass joints, luminous seed core and tree-trunk fists",
+          "row": 3,
+          "category": "monster",
+          "region": "overgrown-experiment"
+        },
+        {
+          "id": "canopy-stalker",
+          "name": "Canopy Stalker",
+          "desc": "agile emerald mantis-panther predator with leafy camouflage and sickle forelimbs",
+          "row": 4,
+          "category": "monster",
+          "region": "canopy-stalker"
+        }
+      ],
+      "references": [
+        "assets/class-1-16bit-transparent.png"
+      ],
+      "prompt": "Create ONE landscape animation sprite atlas for FIVE distinct Jungle monsters, exactly EIGHT columns and FIVE rows (40 sprites total). Premium hand-crafted 16-bit fantasy RPG pixel art, matching the new Miracleborn heroes but with richer material shading, strong silhouettes, carefully clustered square pixels, crisp dark outlines, colored rim highlights and expressive poses. No painterly blur or smooth vector shapes. Full body and all weapons/wings/effects visible inside each cell. Absolutely transparent background alpha=0, no scenery, no ground shadows, no checkerboard, no labels, no text, no grid lines. All figures face RIGHT in three-quarter battle view. Consistent character proportions and pixel scale across frames. Generous transparent padding, no touching neighboring cells. Each row is a different creature; never mix rows. For EACH row, columns 1-2 are two subtly different idle breathing poses, columns 3-4 are attack anticipation then strong attack follow-through, columns 5-6 are hit recoil then recovering, columns 7-8 are collapsing then fully defeated lying down (specters dissolve into a low heap, moths fold wings on ground). All 8 columns are equally wide and all 5 rows equally high, spanning the whole image. Use a wide high-resolution canvas, ideally 2560x1600. Creature row descriptions TOP TO BOTTOM:\nRow 1: Vine Hollow: hollow wooden humanoid entwined with emerald vines, ivory mask and amber eyes.\nRow 2: Thornback Hound: muscular moss-green jungle hound with wooden thorn armor along its back.\nRow 3: Orchid Mimic: predatory magenta orchid with toothed flower maw, leafy arms and root feet.\nRow 4: Overgrown Experiment: huge mossy alchemical construct with brass joints, luminous seed core and tree-trunk fists.\nRow 5: Canopy Stalker: agile emerald mantis-panther predator with leafy camouflage and sickle forelimbs.\nThe reference image is STYLE ONLY; do not draw the human heroes."
+    },
+    {
+      "id": "region-mountains",
+      "cols": 8,
+      "rows": 5,
+      "enemies": [
+        {
+          "id": "rime-hollow",
+          "name": "Rime Hollow",
+          "desc": "ice-encrusted hollow revenant in torn fur armor, frost-blue eyes and icy spear",
+          "row": 0,
+          "category": "monster",
+          "region": "rime-hollow"
+        },
+        {
+          "id": "crag-ram",
+          "name": "Crag Ram",
+          "desc": "powerful slate mountain ram with enormous curled stone horns and snowy fur",
+          "row": 1,
+          "category": "monster",
+          "region": "crag-ram"
+        },
+        {
+          "id": "cliff-harpy",
+          "name": "Cliff Harpy",
+          "desc": "fierce avian humanoid with broad slate-blue wings, white crest and bronze talons",
+          "row": 2,
+          "category": "monster",
+          "region": "cliff-harpy"
+        },
+        {
+          "id": "avalanche-golem",
+          "name": "Avalanche Golem",
+          "desc": "massive granite golem with snow-covered shoulders and sapphire crystal heart",
+          "row": 3,
+          "category": "monster",
+          "region": "avalanche-golem"
+        },
+        {
+          "id": "frostbitten-experiment",
+          "name": "Frostbitten Experiment",
+          "desc": "huge frost-mutated yeti with ice crystal claws and broken alchemist shackles",
+          "row": 4,
+          "category": "monster",
+          "region": "frostbitten-experiment"
+        }
+      ],
+      "references": [
+        "assets/class-1-16bit-transparent.png"
+      ],
+      "prompt": "Create ONE landscape animation sprite atlas for FIVE distinct Mountains monsters, exactly EIGHT columns and FIVE rows (40 sprites total). Premium hand-crafted 16-bit fantasy RPG pixel art, matching the new Miracleborn heroes but with richer material shading, strong silhouettes, carefully clustered square pixels, crisp dark outlines, colored rim highlights and expressive poses. No painterly blur or smooth vector shapes. Full body and all weapons/wings/effects visible inside each cell. Absolutely transparent background alpha=0, no scenery, no ground shadows, no checkerboard, no labels, no text, no grid lines. All figures face RIGHT in three-quarter battle view. Consistent character proportions and pixel scale across frames. Generous transparent padding, no touching neighboring cells. Each row is a different creature; never mix rows. For EACH row, columns 1-2 are two subtly different idle breathing poses, columns 3-4 are attack anticipation then strong attack follow-through, columns 5-6 are hit recoil then recovering, columns 7-8 are collapsing then fully defeated lying down (specters dissolve into a low heap, moths fold wings on ground). All 8 columns are equally wide and all 5 rows equally high, spanning the whole image. Use a wide high-resolution canvas, ideally 2560x1600. Creature row descriptions TOP TO BOTTOM:\nRow 1: Rime Hollow: ice-encrusted hollow revenant in torn fur armor, frost-blue eyes and icy spear.\nRow 2: Crag Ram: powerful slate mountain ram with enormous curled stone horns and snowy fur.\nRow 3: Cliff Harpy: fierce avian humanoid with broad slate-blue wings, white crest and bronze talons.\nRow 4: Avalanche Golem: massive granite golem with snow-covered shoulders and sapphire crystal heart.\nRow 5: Frostbitten Experiment: huge frost-mutated yeti with ice crystal claws and broken alchemist shackles.\nThe reference image is STYLE ONLY; do not draw the human heroes."
+    },
+    {
+      "id": "region-moor",
+      "cols": 8,
+      "rows": 5,
+      "enemies": [
+        {
+          "id": "ash-hollow",
+          "name": "Ash Hollow",
+          "desc": "charred hollow revenant with ember cracks, ash cloak and blackened blade",
+          "row": 0,
+          "category": "monster",
+          "region": "ash-hollow"
+        },
+        {
+          "id": "heath-hound",
+          "name": "Heath Hound",
+          "desc": "haunting shaggy heathland wolf with purple heather tufts, pale eyes and iron collar",
+          "row": 1,
+          "category": "monster",
+          "region": "heath-hound"
+        },
+        {
+          "id": "lantern-moth",
+          "name": "Lantern Moth",
+          "desc": "copper-gold moth with glowing amber lantern abdomen and dark patterned wings",
+          "row": 2,
+          "category": "monster",
+          "region": "lantern-moth"
+        },
+        {
+          "id": "scarecrow-experiment",
+          "name": "Scarecrow Experiment",
+          "desc": "animated crooked scarecrow with burlap stitched mask, straw limbs and hooked scythe arms",
+          "row": 3,
+          "category": "monster",
+          "region": "scarecrow-experiment"
+        },
+        {
+          "id": "barrow-knight",
+          "name": "Barrow Knight",
+          "desc": "undead armored knight in ancient bronze plate with moss, plum cape and greatsword",
+          "row": 4,
+          "category": "monster",
+          "region": "barrow-knight"
+        }
+      ],
+      "references": [
+        "assets/class-1-16bit-transparent.png"
+      ],
+      "prompt": "Create ONE landscape animation sprite atlas for FIVE distinct Moor monsters, exactly EIGHT columns and FIVE rows (40 sprites total). Premium hand-crafted 16-bit fantasy RPG pixel art, matching the new Miracleborn heroes but with richer material shading, strong silhouettes, carefully clustered square pixels, crisp dark outlines, colored rim highlights and expressive poses. No painterly blur or smooth vector shapes. Full body and all weapons/wings/effects visible inside each cell. Absolutely transparent background alpha=0, no scenery, no ground shadows, no checkerboard, no labels, no text, no grid lines. All figures face RIGHT in three-quarter battle view. Consistent character proportions and pixel scale across frames. Generous transparent padding, no touching neighboring cells. Each row is a different creature; never mix rows. For EACH row, columns 1-2 are two subtly different idle breathing poses, columns 3-4 are attack anticipation then strong attack follow-through, columns 5-6 are hit recoil then recovering, columns 7-8 are collapsing then fully defeated lying down (specters dissolve into a low heap, moths fold wings on ground). All 8 columns are equally wide and all 5 rows equally high, spanning the whole image. Use a wide high-resolution canvas, ideally 2560x1600. Creature row descriptions TOP TO BOTTOM:\nRow 1: Ash Hollow: charred hollow revenant with ember cracks, ash cloak and blackened blade.\nRow 2: Heath Hound: haunting shaggy heathland wolf with purple heather tufts, pale eyes and iron collar.\nRow 3: Lantern Moth: copper-gold moth with glowing amber lantern abdomen and dark patterned wings.\nRow 4: Scarecrow Experiment: animated crooked scarecrow with burlap stitched mask, straw limbs and hooked scythe arms.\nRow 5: Barrow Knight: undead armored knight in ancient bronze plate with moss, plum cape and greatsword.\nThe reference image is STYLE ONLY; do not draw the human heroes."
+    },
+    {
+      "id": "mossback-ghoul",
+      "cols": 4,
+      "rows": 4,
+      "enemies": [
+        {
+          "id": "mossback-ghoul",
+          "name": "Mossback Ghoul",
+          "category": "roamer",
+          "row": 0
+        }
+      ],
+      "references": [
+        "download (4).jpg",
+        "assets/class-1-16bit-transparent.png"
+      ],
+      "prompt": "Create ONE premium animation sprite atlas for Mossback Ghoul, a single monster/boss design, exactly FOUR columns and FOUR rows (16 sprites). Premium hand-crafted 16-bit fantasy RPG pixel art, matching the new Miracleborn heroes but with richer material shading, strong silhouettes, carefully clustered square pixels, crisp dark outlines, colored rim highlights and expressive poses. No painterly blur or smooth vector shapes. Full body and all weapons/wings/effects visible inside each cell. Absolutely transparent background alpha=0, no scenery, no ground shadows, no checkerboard, no labels, no text, no grid lines. All figures face RIGHT in three-quarter battle view. Consistent character proportions and pixel scale across frames. Generous transparent padding, no touching neighboring cells. Subject: A broad-shouldered crouching undead gorilla-ghoul, olive-gray skin, skull face, rusted bronze shoulder armor, moss and yellow mushrooms growing across its back, heavy clawed fists and long tail. Redesign the middle creature of the old roaming reference. The hero sheet is STYLE ONLY, do not draw human heroes. Precisely uniform grid. Row 1: four looping idle breathing/hovering poses. Row 2: four sequential attack poses, anticipation, wind-up, heavy claw slam, recovery. Row 3: four distinct hit-damage recoil and recovery poses. Row 4: four sequential non-graphic defeat poses, stagger, collapse, falling, fully defeated resting on the ground; spectral creatures dissolve to a small heap of robes. No gravestone. Fixed common ground baseline and stable body pivot. Make this noticeably more polished, detailed and compelling than the old art."
+    },
+    {
+      "id": "lantern-wraith",
+      "cols": 4,
+      "rows": 4,
+      "enemies": [
+        {
+          "id": "lantern-wraith",
+          "name": "Lantern Wraith",
+          "category": "roamer",
+          "row": 0
+        }
+      ],
+      "references": [
+        "download (4).jpg",
+        "assets/class-1-16bit-transparent.png"
+      ],
+      "prompt": "Create ONE premium animation sprite atlas for Lantern Wraith, a single monster/boss design, exactly FOUR columns and FOUR rows (16 sprites). Premium hand-crafted 16-bit fantasy RPG pixel art, matching the new Miracleborn heroes but with richer material shading, strong silhouettes, carefully clustered square pixels, crisp dark outlines, colored rim highlights and expressive poses. No painterly blur or smooth vector shapes. Full body and all weapons/wings/effects visible inside each cell. Absolutely transparent background alpha=0, no scenery, no ground shadows, no checkerboard, no labels, no text, no grid lines. All figures face RIGHT in three-quarter battle view. Consistent character proportions and pixel scale across frames. Generous transparent padding, no touching neighboring cells. Subject: A hovering skull-faced wraith wearing layered midnight-purple robes and an ornate horned bronze collar, carrying a bright amber lantern with teal spectral smoke. Redesign the top creature of the old roaming reference. The hero sheet is STYLE ONLY, do not draw human heroes. Precisely uniform grid. Row 1: four looping idle breathing/hovering poses. Row 2: four sequential attack poses, anticipation, wind-up, swing lantern and release ghost flame, recovery. Row 3: four distinct hit-damage recoil and recovery poses. Row 4: four sequential non-graphic defeat poses, stagger, collapse, falling, fully defeated resting on the ground; spectral creatures dissolve to a small heap of robes. No gravestone. Fixed common ground baseline and stable body pivot. Make this noticeably more polished, detailed and compelling than the old art."
+    },
+    {
+      "id": "antlered-hollow",
+      "cols": 4,
+      "rows": 4,
+      "enemies": [
+        {
+          "id": "antlered-hollow",
+          "name": "Antlered Hollow",
+          "category": "roamer",
+          "row": 0
+        }
+      ],
+      "references": [
+        "download (4).jpg",
+        "assets/class-1-16bit-transparent.png"
+      ],
+      "prompt": "Create ONE premium animation sprite atlas for Antlered Hollow, a single monster/boss design, exactly FOUR columns and FOUR rows (16 sprites). Premium hand-crafted 16-bit fantasy RPG pixel art, matching the new Miracleborn heroes but with richer material shading, strong silhouettes, carefully clustered square pixels, crisp dark outlines, colored rim highlights and expressive poses. No painterly blur or smooth vector shapes. Full body and all weapons/wings/effects visible inside each cell. Absolutely transparent background alpha=0, no scenery, no ground shadows, no checkerboard, no labels, no text, no grid lines. All figures face RIGHT in three-quarter battle view. Consistent character proportions and pixel scale across frames. Generous transparent padding, no touching neighboring cells. Subject: A ferocious quadruped beast with enormous ivory deer antlers, skull muzzle, muscular russet shoulders, midnight mane, turquoise rune cracks on its legs. Redesign the bottom creature of the old roaming reference. The hero sheet is STYLE ONLY, do not draw human heroes. Precisely uniform grid. Row 1: four looping idle breathing/hovering poses. Row 2: four sequential attack poses, anticipation, wind-up, antler charge, recovery. Row 3: four distinct hit-damage recoil and recovery poses. Row 4: four sequential non-graphic defeat poses, stagger, collapse, falling, fully defeated resting on the ground; spectral creatures dissolve to a small heap of robes. No gravestone. Fixed common ground baseline and stable body pivot. Make this noticeably more polished, detailed and compelling than the old art."
+    },
+    {
+      "id": "tide-drummer",
+      "cols": 4,
+      "rows": 4,
+      "enemies": [
+        {
+          "id": "tide-drummer",
+          "name": "The Tide Drummer",
+          "category": "town",
+          "row": 0
+        }
+      ],
+      "references": [
+        "assets/class-1-16bit-transparent.png"
+      ],
+      "prompt": "Create ONE premium animation sprite atlas for The Tide Drummer, a single monster/boss design, exactly FOUR columns and FOUR rows (16 sprites). Premium hand-crafted 16-bit fantasy RPG pixel art, matching the new Miracleborn heroes but with richer material shading, strong silhouettes, carefully clustered square pixels, crisp dark outlines, colored rim highlights and expressive poses. No painterly blur or smooth vector shapes. Full body and all weapons/wings/effects visible inside each cell. Absolutely transparent background alpha=0, no scenery, no ground shadows, no checkerboard, no labels, no text, no grid lines. All figures face RIGHT in three-quarter battle view. Consistent character proportions and pixel scale across frames. Generous transparent padding, no touching neighboring cells. Subject: A towering drowned percussionist guardian in oxidized sea-bronze armor, shells and seaweed, enormous tidal drum at waist and two coral drum mallets. Ghostly teal face. The hero sheet is STYLE ONLY, do not draw human heroes. Precisely uniform grid. Row 1: four looping idle breathing/hovering poses. Row 2: four sequential attack poses, anticipation, wind-up, strike drum sending a curling water shockwave, recovery. Row 3: four distinct hit-damage recoil and recovery poses. Row 4: four sequential non-graphic defeat poses, stagger, collapse, falling, fully defeated resting on the ground; spectral creatures dissolve to a small heap of robes. No gravestone. Fixed common ground baseline and stable body pivot. Make this noticeably more polished, detailed and compelling than the old art."
+    },
+    {
+      "id": "ink-clerk",
+      "cols": 4,
+      "rows": 4,
+      "enemies": [
+        {
+          "id": "ink-clerk",
+          "name": "The Ink Clerk",
+          "category": "town",
+          "row": 0
+        }
+      ],
+      "references": [
+        "assets/class-1-16bit-transparent.png"
+      ],
+      "prompt": "Create ONE premium animation sprite atlas for The Ink Clerk, a single monster/boss design, exactly FOUR columns and FOUR rows (16 sprites). Premium hand-crafted 16-bit fantasy RPG pixel art, matching the new Miracleborn heroes but with richer material shading, strong silhouettes, carefully clustered square pixels, crisp dark outlines, colored rim highlights and expressive poses. No painterly blur or smooth vector shapes. Full body and all weapons/wings/effects visible inside each cell. Absolutely transparent background alpha=0, no scenery, no ground shadows, no checkerboard, no labels, no text, no grid lines. All figures face RIGHT in three-quarter battle view. Consistent character proportions and pixel scale across frames. Generous transparent padding, no touching neighboring cells. Subject: A sinister bureaucrat demon in dark indigo formal robes and bronze spectacles, floating parchment ledgers, gigantic black feather quill spear, hands dripping magical ink, expressive ivory mask. The hero sheet is STYLE ONLY, do not draw human heroes. Precisely uniform grid. Row 1: four looping idle breathing/hovering poses. Row 2: four sequential attack poses, anticipation, wind-up, sweep the quill in a black-violet ink slash, recovery. Row 3: four distinct hit-damage recoil and recovery poses. Row 4: four sequential non-graphic defeat poses, stagger, collapse, falling, fully defeated resting on the ground; spectral creatures dissolve to a small heap of robes. No gravestone. Fixed common ground baseline and stable body pivot. Make this noticeably more polished, detailed and compelling than the old art."
+    },
+    {
+      "id": "hollow-choir",
+      "cols": 4,
+      "rows": 4,
+      "enemies": [
+        {
+          "id": "hollow-choir",
+          "name": "The Hollow Choir",
+          "category": "town",
+          "row": 0
+        }
+      ],
+      "references": [
+        "assets/class-1-16bit-transparent.png"
+      ],
+      "prompt": "Create ONE premium animation sprite atlas for The Hollow Choir, a single monster/boss design, exactly FOUR columns and FOUR rows (16 sprites). Premium hand-crafted 16-bit fantasy RPG pixel art, matching the new Miracleborn heroes but with richer material shading, strong silhouettes, carefully clustered square pixels, crisp dark outlines, colored rim highlights and expressive poses. No painterly blur or smooth vector shapes. Full body and all weapons/wings/effects visible inside each cell. Absolutely transparent background alpha=0, no scenery, no ground shadows, no checkerboard, no labels, no text, no grid lines. All figures face RIGHT in three-quarter battle view. Consistent character proportions and pixel scale across frames. Generous transparent padding, no touching neighboring cells. Subject: One cohesive boss creature: three porcelain singing masks rising from a single flowing deep-purple choir robe, antique gold organ-pipe crown and elongated spectral hands. Exactly three masks per pose. The hero sheet is STYLE ONLY, do not draw human heroes. Precisely uniform grid. Row 1: four looping idle breathing/hovering poses. Row 2: four sequential attack poses, anticipation, wind-up, release a violet sonic wave, recovery. Row 3: four distinct hit-damage recoil and recovery poses. Row 4: four sequential non-graphic defeat poses, stagger, collapse, falling, fully defeated resting on the ground; spectral creatures dissolve to a small heap of robes. No gravestone. Fixed common ground baseline and stable body pivot. Make this noticeably more polished, detailed and compelling than the old art."
+    },
+    {
+      "id": "frostfire-wraith",
+      "cols": 4,
+      "rows": 4,
+      "enemies": [
+        {
+          "id": "frostfire-wraith",
+          "name": "The Frostfire Wraith",
+          "category": "town",
+          "row": 0
+        }
+      ],
+      "references": [
+        "villian/town-bosses.jpg",
+        "assets/class-1-16bit-transparent.png"
+      ],
+      "prompt": "Create ONE premium animation sprite atlas for The Frostfire Wraith, a single monster/boss design, exactly FOUR columns and FOUR rows (16 sprites). Premium hand-crafted 16-bit fantasy RPG pixel art, matching the new Miracleborn heroes but with richer material shading, strong silhouettes, carefully clustered square pixels, crisp dark outlines, colored rim highlights and expressive poses. No painterly blur or smooth vector shapes. Full body and all weapons/wings/effects visible inside each cell. Absolutely transparent background alpha=0, no scenery, no ground shadows, no checkerboard, no labels, no text, no grid lines. All figures face RIGHT in three-quarter battle view. Consistent character proportions and pixel scale across frames. Generous transparent padding, no touching neighboring cells. Subject: The cyan-flame wraith in the top-left of the reference: imposing spectral mage, midnight cobalt robes, ancient gold half-mask, sweeping icy cyan flame crown and flaming hands. Sharper elegant silhouette and detailed robe folds. The hero sheet is STYLE ONLY, do not draw human heroes. Precisely uniform grid. Row 1: four looping idle breathing/hovering poses. Row 2: four sequential attack poses, anticipation, wind-up, cast a cyan frostfire blast, recovery. Row 3: four distinct hit-damage recoil and recovery poses. Row 4: four sequential non-graphic defeat poses, stagger, collapse, falling, fully defeated resting on the ground; spectral creatures dissolve to a small heap of robes. No gravestone. Fixed common ground baseline and stable body pivot. Make this noticeably more polished, detailed and compelling than the old art."
+    },
+    {
+      "id": "verdant-wyrm",
+      "cols": 4,
+      "rows": 4,
+      "enemies": [
+        {
+          "id": "verdant-wyrm",
+          "name": "The Verdant Wyrm",
+          "category": "town",
+          "row": 0
+        }
+      ],
+      "references": [
+        "villian/town-bosses.jpg",
+        "assets/class-1-16bit-transparent.png"
+      ],
+      "prompt": "Create ONE premium animation sprite atlas for The Verdant Wyrm, a single monster/boss design, exactly FOUR columns and FOUR rows (16 sprites). Premium hand-crafted 16-bit fantasy RPG pixel art, matching the new Miracleborn heroes but with richer material shading, strong silhouettes, carefully clustered square pixels, crisp dark outlines, colored rim highlights and expressive poses. No painterly blur or smooth vector shapes. Full body and all weapons/wings/effects visible inside each cell. Absolutely transparent background alpha=0, no scenery, no ground shadows, no checkerboard, no labels, no text, no grid lines. All figures face RIGHT in three-quarter battle view. Consistent character proportions and pixel scale across frames. Generous transparent padding, no touching neighboring cells. Subject: The green dragon in the top-right of the reference: majestic emerald winged dragon, jade scales, gold horns, pale jade belly plates, long expressive tail, menacing amber eyes. Entire wings fit in every cell. The hero sheet is STYLE ONLY, do not draw human heroes. Precisely uniform grid. Row 1: four looping idle breathing/hovering poses. Row 2: four sequential attack poses, anticipation, wind-up, breathe emerald flame, recovery. Row 3: four distinct hit-damage recoil and recovery poses. Row 4: four sequential non-graphic defeat poses, stagger, collapse, falling, fully defeated resting on the ground; spectral creatures dissolve to a small heap of robes. No gravestone. Fixed common ground baseline and stable body pivot. Make this noticeably more polished, detailed and compelling than the old art."
+    },
+    {
+      "id": "green-flame-cerberus",
+      "cols": 4,
+      "rows": 4,
+      "enemies": [
+        {
+          "id": "green-flame-cerberus",
+          "name": "Cerberus of the Green Flame",
+          "category": "town",
+          "row": 0
+        }
+      ],
+      "references": [
+        "villian/town-bosses.jpg",
+        "assets/class-1-16bit-transparent.png"
+      ],
+      "prompt": "Create ONE premium animation sprite atlas for Cerberus of the Green Flame, a single monster/boss design, exactly FOUR columns and FOUR rows (16 sprites). Premium hand-crafted 16-bit fantasy RPG pixel art, matching the new Miracleborn heroes but with richer material shading, strong silhouettes, carefully clustered square pixels, crisp dark outlines, colored rim highlights and expressive poses. No painterly blur or smooth vector shapes. Full body and all weapons/wings/effects visible inside each cell. Absolutely transparent background alpha=0, no scenery, no ground shadows, no checkerboard, no labels, no text, no grid lines. All figures face RIGHT in three-quarter battle view. Consistent character proportions and pixel scale across frames. Generous transparent padding, no touching neighboring cells. Subject: The three-headed hound at bottom of reference: massive black jade armored hellhound with exactly three distinct snarling heads, emerald spectral manes, gold collars and green fire tail. The hero sheet is STYLE ONLY, do not draw human heroes. Precisely uniform grid. Row 1: four looping idle breathing/hovering poses. Row 2: four sequential attack poses, anticipation, wind-up, lunge and breathe green fire from three mouths, recovery. Row 3: four distinct hit-damage recoil and recovery poses. Row 4: four sequential non-graphic defeat poses, stagger, collapse, falling, fully defeated resting on the ground; spectral creatures dissolve to a small heap of robes. No gravestone. Fixed common ground baseline and stable body pivot. Make this noticeably more polished, detailed and compelling than the old art."
+    },
+    {
+      "id": "smiling-usher",
+      "cols": 4,
+      "rows": 4,
+      "enemies": [
+        {
+          "id": "smiling-usher",
+          "name": "The Smiling Usher",
+          "category": "town",
+          "row": 0
+        }
+      ],
+      "references": [
+        "assets/class-1-16bit-transparent.png"
+      ],
+      "prompt": "Create ONE premium animation sprite atlas for The Smiling Usher, a single monster/boss design, exactly FOUR columns and FOUR rows (16 sprites). Premium hand-crafted 16-bit fantasy RPG pixel art, matching the new Miracleborn heroes but with richer material shading, strong silhouettes, carefully clustered square pixels, crisp dark outlines, colored rim highlights and expressive poses. No painterly blur or smooth vector shapes. Full body and all weapons/wings/effects visible inside each cell. Absolutely transparent background alpha=0, no scenery, no ground shadows, no checkerboard, no labels, no text, no grid lines. All figures face RIGHT in three-quarter battle view. Consistent character proportions and pixel scale across frames. Generous transparent padding, no touching neighboring cells. Subject: A tall elegant theatrical demon in plum and gold tailcoat, pristine ivory smiling mask, white gloves, crimson sash and ornate brass admission-ticket staff. Sinister graceful posture. The hero sheet is STYLE ONLY, do not draw human heroes. Precisely uniform grid. Row 1: four looping idle breathing/hovering poses. Row 2: four sequential attack poses, anticipation, wind-up, sweep staff with a crescent of golden ticket shards, recovery. Row 3: four distinct hit-damage recoil and recovery poses. Row 4: four sequential non-graphic defeat poses, stagger, collapse, falling, fully defeated resting on the ground; spectral creatures dissolve to a small heap of robes. No gravestone. Fixed common ground baseline and stable body pivot. Make this noticeably more polished, detailed and compelling than the old art."
+    },
+    {
+      "id": "cactus-king",
+      "cols": 4,
+      "rows": 4,
+      "enemies": [
+        {
+          "id": "cactus-king",
+          "name": "The Cactus King",
+          "category": "event",
+          "row": 0
+        }
+      ],
+      "references": [
+        "villian/cactus-king-v2.png",
+        "assets/class-1-16bit-transparent.png"
+      ],
+      "prompt": "Create ONE premium animation sprite atlas for The Cactus King, a single monster/boss design, exactly FOUR columns and FOUR rows (16 sprites). Premium hand-crafted 16-bit fantasy RPG pixel art, matching the new Miracleborn heroes but with richer material shading, strong silhouettes, carefully clustered square pixels, crisp dark outlines, colored rim highlights and expressive poses. No painterly blur or smooth vector shapes. Full body and all weapons/wings/effects visible inside each cell. Absolutely transparent background alpha=0, no scenery, no ground shadows, no checkerboard, no labels, no text, no grid lines. All figures face RIGHT in three-quarter battle view. Consistent character proportions and pixel scale across frames. Generous transparent padding, no touching neighboring cells. Subject: The crowned cactus monster from reference, redesigned as a formidable yet expressive cactus monarch: ribbed emerald cactus body, golden spines forming a crown, amber eyes, red flower fists, sand-stone ankle cuffs. Preserve recognizable cactus king identity. The hero sheet is STYLE ONLY, do not draw human heroes. Precisely uniform grid. Row 1: four looping idle breathing/hovering poses. Row 2: four sequential attack poses, anticipation, wind-up, punch and spray golden cactus needles, recovery. Row 3: four distinct hit-damage recoil and recovery poses. Row 4: four sequential non-graphic defeat poses, stagger, collapse, falling, fully defeated resting on the ground; spectral creatures dissolve to a small heap of robes. No gravestone. Fixed common ground baseline and stable body pivot. Make this noticeably more polished, detailed and compelling than the old art."
+    },
+    {
+      "id": "cadenza",
+      "cols": 4,
+      "rows": 4,
+      "enemies": [
+        {
+          "id": "cadenza",
+          "name": "Cadenza, the Dissonance",
+          "category": "story",
+          "row": 0
+        }
+      ],
+      "references": [
+        "assets/class-1-16bit-transparent.png"
+      ],
+      "prompt": "Create ONE premium animation sprite atlas for Cadenza, the Dissonance, a single monster/boss design, exactly FOUR columns and FOUR rows (16 sprites). Premium hand-crafted 16-bit fantasy RPG pixel art, matching the new Miracleborn heroes but with richer material shading, strong silhouettes, carefully clustered square pixels, crisp dark outlines, colored rim highlights and expressive poses. No painterly blur or smooth vector shapes. Full body and all weapons/wings/effects visible inside each cell. Absolutely transparent background alpha=0, no scenery, no ground shadows, no checkerboard, no labels, no text, no grid lines. All figures face RIGHT in three-quarter battle view. Consistent character proportions and pixel scale across frames. Generous transparent padding, no touching neighboring cells. Subject: A terrifyingly elegant female spectral conductor with an emotionless porcelain face, long ivory-and-pale-gold ceremonial gown, floating crown of broken bell fragments, two floating theater masks one smiling one weeping, black-violet interior shadows and silver conductor baton. Exactly one main body with two attendant masks per pose. Regal final-boss quality. The hero sheet is STYLE ONLY, do not draw human heroes. Precisely uniform grid. Row 1: four looping idle breathing/hovering poses. Row 2: four sequential attack poses, anticipation, wind-up, conduct an explosive gold-violet dissonance arc, recovery. Row 3: four distinct hit-damage recoil and recovery poses. Row 4: four sequential non-graphic defeat poses, stagger, collapse, falling, fully defeated resting on the ground; spectral creatures dissolve to a small heap of robes. No gravestone. Fixed common ground baseline and stable body pivot. Make this noticeably more polished, detailed and compelling than the old art."
+    },
+    {
+      "id": "labyrinth-warden",
+      "cols": 4,
+      "rows": 4,
+      "enemies": [
+        {
+          "id": "labyrinth-warden",
+          "name": "Labyrinth Warden",
+          "category": "labyrinth",
+          "row": 0
+        }
+      ],
+      "references": [
+        "assets/class-1-16bit-transparent.png"
+      ],
+      "prompt": "Create ONE premium animation sprite atlas for Labyrinth Warden, a single monster/boss design, exactly FOUR columns and FOUR rows (16 sprites). Premium hand-crafted 16-bit fantasy RPG pixel art, matching the new Miracleborn heroes but with richer material shading, strong silhouettes, carefully clustered square pixels, crisp dark outlines, colored rim highlights and expressive poses. No painterly blur or smooth vector shapes. Full body and all weapons/wings/effects visible inside each cell. Absolutely transparent background alpha=0, no scenery, no ground shadows, no checkerboard, no labels, no text, no grid lines. All figures face RIGHT in three-quarter battle view. Consistent character proportions and pixel scale across frames. Generous transparent padding, no touching neighboring cells. Subject: A hulking armored labyrinth jailer with obsidian stone plate, bronze maze engravings, horned enclosed helmet glowing amber inside, huge key-shaped poleaxe and heavy chain belt. The hero sheet is STYLE ONLY, do not draw human heroes. Precisely uniform grid. Row 1: four looping idle breathing/hovering poses. Row 2: four sequential attack poses, anticipation, wind-up, swing enormous key poleaxe, recovery. Row 3: four distinct hit-damage recoil and recovery poses. Row 4: four sequential non-graphic defeat poses, stagger, collapse, falling, fully defeated resting on the ground; spectral creatures dissolve to a small heap of robes. No gravestone. Fixed common ground baseline and stable body pivot. Make this noticeably more polished, detailed and compelling than the old art."
+    },
+    {
+      "id": "unfinished-experiment",
+      "cols": 4,
+      "rows": 4,
+      "enemies": [
+        {
+          "id": "unfinished-experiment",
+          "name": "Failed Experiment, unfinished",
+          "category": "labyrinth",
+          "row": 0
+        }
+      ],
+      "references": [
+        "assets/class-1-16bit-transparent.png"
+      ],
+      "prompt": "Create ONE premium animation sprite atlas for Failed Experiment, unfinished, a single monster/boss design, exactly FOUR columns and FOUR rows (16 sprites). Premium hand-crafted 16-bit fantasy RPG pixel art, matching the new Miracleborn heroes but with richer material shading, strong silhouettes, carefully clustered square pixels, crisp dark outlines, colored rim highlights and expressive poses. No painterly blur or smooth vector shapes. Full body and all weapons/wings/effects visible inside each cell. Absolutely transparent background alpha=0, no scenery, no ground shadows, no checkerboard, no labels, no text, no grid lines. All figures face RIGHT in three-quarter battle view. Consistent character proportions and pixel scale across frames. Generous transparent padding, no touching neighboring cells. Subject: A uniquely incomplete alchemical monster: hunched ivory stitched body with exposed brass skeletal framework, one massive claw arm, other arm an unfinished glass apparatus, violet liquid core, broken restraints. Non-graphic, no gore. The hero sheet is STYLE ONLY, do not draw human heroes. Precisely uniform grid. Row 1: four looping idle breathing/hovering poses. Row 2: four sequential attack poses, anticipation, wind-up, slam its oversized claw with violet energy, recovery. Row 3: four distinct hit-damage recoil and recovery poses. Row 4: four sequential non-graphic defeat poses, stagger, collapse, falling, fully defeated resting on the ground; spectral creatures dissolve to a small heap of robes. No gravestone. Fixed common ground baseline and stable body pivot. Make this noticeably more polished, detailed and compelling than the old art."
+    },
+    {
+      "id": "emperor-forms",
+      "cols": 4,
+      "rows": 8,
+      "enemies": [
+        {
+          "id": "possessed-emperor",
+          "name": "The Possessed Emperor",
+          "category": "story",
+          "row": 0
+        },
+        {
+          "id": "fallen-emperor",
+          "name": "The Fallen Emperor",
+          "category": "story",
+          "row": 4
+        }
+      ],
+      "references": [
+        "assets/class-1-16bit-transparent.png"
+      ],
+      "prompt": "Create ONE tall animation atlas of TWO FORMS of the SAME imperial boss. Exactly FOUR columns and EIGHT rows, 32 sprites. Premium hand-crafted 16-bit fantasy RPG pixel art, matching the new Miracleborn heroes but with richer material shading, strong silhouettes, carefully clustered square pixels, crisp dark outlines, colored rim highlights and expressive poses. No painterly blur or smooth vector shapes. Full body and all weapons/wings/effects visible inside each cell. Absolutely transparent background alpha=0, no scenery, no ground shadows, no checkerboard, no labels, no text, no grid lines. All figures face RIGHT in three-quarter battle view. Consistent character proportions and pixel scale across frames. Generous transparent padding, no touching neighboring cells. Reference heroes are STYLE ONLY. First form rows1-4: The Possessed Emperor, a regal mature male ruler in ivory gold plate armor, burgundy royal cape, ornate tall gold crown, haunted pale face and great ceremonial sword, subtle purple magical strings controlling him. Second form rows5-8: The Fallen Emperor, SAME ruler now corrupted, cracked black-gold armor with brilliant violet fissures, torn burgundy cape, fractured crown and purple spectral greatsword. Rows1 and5 = four looping idle poses. Rows2 and6 = four sequential greatsword attack poses. Rows3 and7 = four hit recoil and recovery poses. Rows4 and8 = four non-graphic death poses ending kneeling collapsed then fully prone. One consistent body scale across all32 figures, all equipment inside cells. Uniform4x8 grid with generous transparent margins inside each cell."
+    }
+  ]
+}

@@ -1,0 +1,528 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Kingdom of the Never Ending Toll: promo</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block;width:100vw;height:100vh;image-rendering:pixelated}</style>
+</head><body><canvas id="c"></canvas>
+<script>
+// ===================================================================================================
+// Kingdom of the Never Ending Toll: a 30 s promo in the 16-bit Pixel RPG style.
+// One 320×180 indexed framebuffer, presented through colour-depth lookup tables and scaled ×6.
+// render(t) is deterministic: any frame can be drawn alone.
+// ===================================================================================================
+const W = 320, H = 180, SC = 6, BEAT = 60 / 144, BAR = BEAT * 4;
+window.DUR = 30;
+const cv = document.getElementById('c');
+cv.width = innerWidth; cv.height = innerHeight;
+const OW = cv.width, OH = cv.height;
+const ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false;
+const small = document.createElement('canvas'); small.width = W; small.height = H;
+const sctx = small.getContext('2d'); const img = sctx.createImageData(W, H);
+
+// ---- palette: ENDESGA-32 + three protected golds (32–34) that no colour-depth table touches
+const HEX = ['#be4a2f','#d77643','#ead4aa','#e4a672','#b86f50','#733e39','#3e2731','#a22633','#e43b44','#f77622','#feae34','#fee761','#63c74d','#3e8948','#265c42','#193c3e','#124e89','#0099db','#2ce8f5','#ffffff','#c0cbdc','#8b9bb4','#5a6988','#3a4466','#262b44','#181425','#ff0044','#68386c','#b55088','#f6757a','#e8b796','#c28569',
+  '#feae34', '#fee761', '#f77622'];
+const RGB = HEX.map((h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)));
+const PROT = new Set([32, 33, 34]);
+const C = { rust: 0, orange2: 1, cream: 2, tan: 3, brown: 4, dbrown: 5, plum0: 6, dred: 7, red: 8, orange: 9, gold: 10, yellow: 11, green: 12, mgreen: 13, dgreen: 14, teal: 15, blue: 16, sky: 17, cyan: 18, white: 19, silver: 20, grey: 21, slate: 22, navy: 23, dnavy: 24, ink: 25, plum: 27, pink: 28, salmon: 29, skin: 30, skin2: 31, G1: 32, G2: 33, G3: 34 };
+const lum = ([r, g, b]) => 0.299 * r + 0.587 * g + 0.114 * b;
+const NES = ['#000000','#fcfcfc','#a4a4b8','#58587c','#1c2c8c','#3c7cfc','#94e0fc','#b8141c','#fc7454','#fcb81c','#8c4c1c','#2c9c2c','#fcd8a8','#0c4c18','#4c2410'].map((h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)));
+const GB = ['#1f2a1c', '#4b5e3a', '#93a263', '#d6dba6'].map((h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)));
+const LUT16 = RGB;
+const LUT8 = RGB.map((c, i) => PROT.has(i) ? c : NES.reduce((b, n) => { const d = (n[0] - c[0]) ** 2 * 0.3 + (n[1] - c[1]) ** 2 * 0.59 + (n[2] - c[2]) ** 2 * 0.11; return d < b[0] ? [d, n] : b; }, [1e9, null])[1]);
+const LUT4 = RGB.map((c, i) => { if (PROT.has(i)) return c; const l = lum(c); return GB[l < 60 ? 0 : l < 115 ? 1 : l < 175 ? 2 : 3]; });
+const BAY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+const bay = (x, y) => BAY[(y & 3) * 4 + (x & 3)] / 16;
+
+// ---- helpers
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+const eo = (u) => 1 - (1 - u) * (1 - u), ei = (u) => u * u, eio = (u) => u < 0.5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u);
+const hash = (x, y = 0, s = 0) => { let h = (x * 374761393 + y * 668265263 + s * 2246822519) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+const vnoise = (x, y, s = 0) => { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi; const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+  const a = hash(xi, yi, s), b = hash(xi + 1, yi, s), c = hash(xi, yi + 1, s), d = hash(xi + 1, yi + 1, s); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; };
+const fbm = (x, y, s) => vnoise(x, y, s) * 0.6 + vnoise(x * 2.1, y * 2.1, s + 7) * 0.3 + vnoise(x * 4.3, y * 4.3, s + 13) * 0.1;
+
+// ---- framebuffer
+const fb = new Uint8Array(W * H);
+const px = (x, y, c) => { x |= 0; y |= 0; if (x >= 0 && y >= 0 && x < W && y < H) fb[y * W + x] = c; };
+const rect = (x, y, w, h, c) => { for (let j = Math.max(0, y | 0); j < Math.min(H, (y + h) | 0); j++) for (let i = Math.max(0, x | 0); i < Math.min(W, (x + w) | 0); i++) fb[j * W + i] = c; };
+const fill = (c) => fb.fill(c);
+const drect = (x, y, w, h, c1, c2, lv) => { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) px(i, j, bay(i, j) < lv ? c2 : c1); };
+
+// ---- sprites (the game's own art, quantised to this palette by art/quantise.py)
+let SPR = {};
+const decode = (s) => { const a = new Int8Array(s.w * s.h); for (let i = 0; i < a.length; i++) { const ch = s.px.charCodeAt(i); a[i] = ch === 46 ? -1 : ch - 48; } return { w: s.w, h: s.h, a }; };
+// draw a sprite by its bottom centre; opts: flip, white (hit flash), hide (0..1 Bayer dissolve), map (index remap)
+function spr(name, cx, by, o = {}) {
+  const s = SPR[name]; if (!s) return; const x0 = Math.round(cx - s.w / 2), y0 = Math.round(by - s.h);
+  for (let j = 0; j < s.h; j++) for (let i = 0; i < s.w; i++) {
+    let c = s.a[j * s.w + (o.flip ? s.w - 1 - i : i)]; if (c < 0) continue;
+    const X = x0 + i, Y = y0 + j;
+    if (o.hide && bay(X, Y) < o.hide) continue;
+    if (o.white) c = c === C.ink ? C.ink : C.white;
+    if (o.map) c = o.map(c, X, Y);
+    px(X, Y, c);
+  }
+}
+function sprMosaic(name, x0, y0, block) { // a sprite drawn by its top-left corner through a mosaic
+  const s = SPR[name]; if (!s) return; block = Math.max(1, block | 0);
+  for (let j = 0; j < s.h; j++) for (let i = 0; i < s.w; i++) {
+    const si = Math.min(s.w - 1, Math.floor(i / block) * block + (block >> 1)), sj = Math.min(s.h - 1, Math.floor(j / block) * block + (block >> 1));
+    const c = s.a[sj * s.w + si]; if (c >= 0) px(x0 + i, y0 + j, c);
+  }
+}
+
+// ---- an original variable-width pixel font, 7 px caps
+const GLY = {
+  A: ['.###.', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'], B: ['####.', '#...#', '#...#', '####.', '#...#', '#...#', '####.'],
+  C: ['.###.', '#...#', '#....', '#....', '#....', '#...#', '.###.'], D: ['####.', '#...#', '#...#', '#...#', '#...#', '#...#', '####.'],
+  E: ['#####', '#....', '#....', '####.', '#....', '#....', '#####'], F: ['#####', '#....', '#....', '####.', '#....', '#....', '#....'],
+  G: ['.###.', '#...#', '#....', '#.###', '#...#', '#...#', '.####'], H: ['#...#', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'],
+  I: ['###', '.#.', '.#.', '.#.', '.#.', '.#.', '###'], J: ['..###', '...#.', '...#.', '...#.', '#..#.', '#..#.', '.##..'],
+  K: ['#...#', '#..#.', '#.#..', '##...', '#.#..', '#..#.', '#...#'], L: ['#....', '#....', '#....', '#....', '#....', '#....', '#####'],
+  M: ['#...#', '##.##', '#.#.#', '#.#.#', '#...#', '#...#', '#...#'], N: ['#...#', '##..#', '#.#.#', '#..##', '#...#', '#...#', '#...#'],
+  O: ['.###.', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'], P: ['####.', '#...#', '#...#', '####.', '#....', '#....', '#....'],
+  Q: ['.###.', '#...#', '#...#', '#...#', '#.#.#', '#..#.', '.##.#'], R: ['####.', '#...#', '#...#', '####.', '#.#..', '#..#.', '#...#'],
+  S: ['.####', '#....', '#....', '.###.', '....#', '....#', '####.'], T: ['#####', '..#..', '..#..', '..#..', '..#..', '..#..', '..#..'],
+  U: ['#...#', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'], V: ['#...#', '#...#', '#...#', '#...#', '.#.#.', '.#.#.', '..#..'],
+  W: ['#...#', '#...#', '#...#', '#.#.#', '#.#.#', '##.##', '#...#'], X: ['#...#', '#...#', '.#.#.', '..#..', '.#.#.', '#...#', '#...#'],
+  Y: ['#...#', '#...#', '.#.#.', '..#..', '..#..', '..#..', '..#..'], Z: ['#####', '....#', '...#.', '..#..', '.#...', '#....', '#####'],
+  0: ['.###.', '#...#', '#..##', '#.#.#', '##..#', '#...#', '.###.'], 1: ['.#.', '##.', '.#.', '.#.', '.#.', '.#.', '###'],
+  2: ['.###.', '#...#', '....#', '...#.', '..#..', '.#...', '#####'], 3: ['####.', '....#', '....#', '.###.', '....#', '....#', '####.'],
+  4: ['...#.', '..##.', '.#.#.', '#..#.', '#####', '...#.', '...#.'], 5: ['#####', '#....', '####.', '....#', '....#', '#...#', '.###.'],
+  6: ['.###.', '#....', '#....', '####.', '#...#', '#...#', '.###.'], 7: ['#####', '....#', '...#.', '..#..', '..#..', '..#..', '..#..'],
+  8: ['.###.', '#...#', '#...#', '.###.', '#...#', '#...#', '.###.'], 9: ['.###.', '#...#', '#...#', '.####', '....#', '....#', '.###.'],
+  '.': ['.', '.', '.', '.', '.', '.', '#'], ',': ['..', '..', '..', '..', '..', '.#', '#.'], '!': ['#', '#', '#', '#', '#', '.', '#'],
+  '?': ['.###.', '#...#', '....#', '...#.', '..#..', '.....', '..#..'], ':': ['.', '#', '.', '.', '.', '#', '.'], '·': ['.', '.', '.', '#', '.', '.', '.'],
+  '>': ['...', '#..', '.#.', '..#', '.#.', '#..', '...'], "'": ['#', '#', '.', '.', '.', '.', '.'], '-': ['...', '...', '...', '###', '...', '...', '...'],
+  '/': ['....#', '...#.', '...#.', '..#..', '.#...', '.#...', '#....'], '▶': ['#...', '##..', '###.', '####', '###.', '##..', '#...'],
+  '◀': ['...#', '..##', '.###', '####', '.###', '..##', '...#'], '▼': ['.....', '#####', '.###.', '..#..', '.....', '.....', '.....'],
+};
+const gw = (ch) => ch === ' ' ? 3 : (GLY[ch] ? GLY[ch][0].length : 3);
+const tw = (s, sc = 1) => { let w = 0; for (const ch of s) w += (gw(ch) + 1) * sc; return w - sc; };
+// colour: an index, or a function (row 0..6) → index for a row gradient; outline: 8-neighbour ink
+function text(s, x, y, col, o = {}) {
+  const sc = o.sc || 1; const cf = typeof col === 'function' ? col : () => col;
+  const pass = (draw) => { let cx = x; for (const ch of s) { const g = GLY[ch]; if (g) for (let r = 0; r < 7; r++) for (let k = 0; k < g[r].length; k++) if (g[r][k] === '#') draw(cx + k * sc, y + r * sc, r); cx += (gw(ch) + 1) * sc; } };
+  const hid = (X, Y) => o.hide && bay(X, Y) < o.hide;
+  if (o.outline) pass((X, Y) => { for (let dy = -1; dy <= sc; dy++) for (let dx = -1; dx <= sc; dx++) if (!hid(X + dx, Y + dy)) px(X + dx, Y + dy, C.ink); });
+  if (o.shadow) pass((X, Y) => { for (let a = 0; a < sc; a++) for (let b = 0; b < sc; b++) px(X + a + 1, Y + b + 1, C.ink); });
+  pass((X, Y, r) => { for (let a = 0; a < sc; a++) for (let b = 0; b < sc; b++) if (!hid(X + a, Y + b)) px(X + a, Y + b, cf(r)); });
+}
+
+// ---- windows (16-bit skin: ink / white / silver border, dithered dark-blue fill); 'light' = the 4-colour skin
+function win(x, y, w, h, skin = 'blue') {
+  x |= 0; y |= 0;
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    const e = Math.min(i, j, w - 1 - i, h - 1 - j); const corner = (i < 2 || i > w - 3) && (j < 2 || j > h - 3);
+    if (corner && (i === 0 || i === w - 1) && (j === 0 || j === h - 1)) continue;
+    let c;
+    if (e === 0) c = C.ink; else if (e === 1) c = skin === 'light' ? C.ink : C.white; else if (e === 2) c = skin === 'light' ? C.white : C.silver;
+    else if (skin === 'light') c = C.white;
+    else c = bay(x + i, y + j) < (j / h) * 0.9 ? C.dnavy : C.blue;
+    px(x + i, y + j, c);
+  }
+}
+
+// ---- text registry for readcheck: every text a frame draws, with its full content
+let TX = [];
+const reg = (id, s, x, y, w, h, extra = {}) => TX.push({ id, text: s, x0: x * SC * OW / (W * SC), y0: y * OH / H, x1: (x + w) * OW / W, y1: (y + h) * OH / H, ...extra });
+// a dialog box at the bottom: lines typed at cps from t0
+function dialog(t, id, lines, t0, t1, o = {}) {
+  if (t < t0 || t >= t1) return;
+  const skin = o.skin || 'blue', bw = o.w || 296, bx = o.x != null ? o.x : (W - bw) >> 1, by = o.y || 138, bh = o.h || 36;
+  const slide = Math.round((1 - eo(seg(t, t0, t0 + 0.25))) * 46);
+  win(bx, by + slide, bw, bh, skin);
+  const cps = o.cps || 40, ts = t0 + 0.25; let n = Math.floor((t - ts) * cps);
+  const ink = skin === 'light' ? C.ink : C.white;
+  let total = 0; lines.forEach((l, k) => { const vis = l.slice(0, clamp(n - total, 0, l.length)); total += l.length; text(vis, bx + 9, by + slide + 8 + k * 11, ink, skin === 'light' ? {} : { shadow: true }); });
+  if (n >= total && Math.floor(t * 3) % 2 === 0) text('▼', bx + bw - 14, by + bh - 9 + slide, skin === 'light' ? C.ink : C.white);
+  reg(id, lines.join(' '), bx, by, bw, bh);
+}
+function topwin(t, id, s, t0, t1, cps = 50) {
+  if (t < t0 || t >= t1) return;
+  const w = tw(s) + 18, x = (W - w) >> 1, slide = Math.round((1 - eo(seg(t, t0, t0 + 0.25))) * -22);
+  win(x, 4 + slide, w, 17);
+  const n = Math.floor((t - t0 - 0.2) * cps); text(s.slice(0, clamp(n, 0, s.length)), x + 9, 9 + slide, C.white, { shadow: true });
+  reg(id, s, x, 4, w, 17);
+}
+const shake = (t, t0) => { const k = Math.floor((t - t0) * 24); return k >= 0 && k < 8 ? [3, -3, 2, -2, 1, -1, 1, 0][k] : 0; };
+
+// ---- events for the mixer (sound) — built once, deterministic
+const EV = [];
+const ev = (t, type, extra = {}) => EV.push({ t: +t.toFixed(4), type, ...extra });
+function typeEvents(t0, nchars, cps, pitch) { for (let k = 0; k < nchars; k += 2) ev(t0 + 0.25 + k / cps, 'blip', { pitch }); }
+
+// =================================================================== SHOT 1: the die (0–3.33), 4 colours
+const DIE_FACES = { 1: [[0, 0]], 2: [[-3, -3], [3, 3]], 3: [[-3, -3], [0, 0], [3, 3]], 4: [[-3, -3], [3, -3], [-3, 3], [3, 3]], 5: [[-3, -3], [3, -3], [0, 0], [-3, 3], [3, 3]], 6: [[-3, -3], [3, -3], [-3, 0], [3, 0], [-3, 3], [3, 3]] };
+// a die centred at (cx, cy) (screen px), half-size hs, angle a, squash sy; drawn in blocks of 'cell' px (2 = native 160×90)
+function drawDie(cx, cy, hs, a, face, sy = 1, cell = 1) {
+  const R = hs * 1.5, ca = Math.cos(a), sa = Math.sin(a);
+  for (let Y = Math.floor((cy - R) / cell) * cell; Y <= cy + R; Y += cell) for (let X = Math.floor((cx - R) / cell) * cell; X <= cx + R; X += cell) {
+    const dx = X + cell / 2 - cx, dy = (Y + cell / 2 - cy) / sy; const u = dx * ca + dy * sa, v = -dx * sa + dy * ca;
+    const m = Math.max(Math.abs(u), Math.abs(v)); if (m > hs) continue; if (Math.abs(u) > hs - 1.2 && Math.abs(v) > hs - 1.2) continue;
+    let c = m > hs - 1.1 ? C.ink : (u + v > hs * 0.9 ? C.tan : C.cream);
+    const ps = hs / 6;
+    for (const [pu, pv] of DIE_FACES[face]) if ((u - pu * ps) ** 2 + (v - pv * ps) ** 2 < (1.05 * ps) ** 2) c = C.G1;
+    for (let j = 0; j < cell; j++) for (let i = 0; i < cell; i++) px(X + i, Y + j, c);
+  }
+}
+const DIE_FLOOR = 100;
+function dieState(t) {
+  let y, face = 6, sq = 1;
+  const F = DIE_FLOOR;
+  if (t < 0.3) y = -40;
+  else if (t < 1.25) { const u = (t - 0.3) / 0.95; y = -24 + (F + 24) * u * u; face = 3; }
+  else if (t < 1.88) { const u = (t - 1.25) / 0.63; y = F - 4 * 30 * u * (1 - u); face = 5; }
+  else if (t < 2.5) { const u = (t - 1.88) / 0.62; y = F - 4 * 10 * u * (1 - u); face = 2; }
+  else y = F;
+  for (const b of [1.25, 1.88, 2.5]) if (t >= b && t < b + 0.09) sq = 0.75;
+  const a = t < 2.5 ? (2.5 - t) * 5.0 : 0;
+  const x = 160 - Math.max(0, 2.5 - t) * 26;
+  return { x, y, face, sq, a };
+}
+ev(1.25, 'clack', { v: 1 }); ev(1.88, 'clack', { v: 0.7 }); ev(2.5, 'clack', { v: 0.55 }); ev(2.53, 'rattle');
+typeEvents(0.5, 10, 20, 1);
+function shotDie(t) {
+  fill(C.ink);
+  const d = dieState(t);
+  // floor shadow, in native 2 px cells
+  const hgt = DIE_FLOOR - d.y, sw = Math.max(6, 30 - hgt * 0.14);
+  for (let X = Math.floor((d.x - sw) / 2) * 2; X < d.x + sw; X += 2) { const k = (X - d.x) / sw; if (Math.abs(k) < 1) { rect(X, DIE_FLOOR + 18, 2, 2, C.dnavy); } }
+  drawDie(d.x, d.y, 17, d.a, d.face, d.sq, 2);
+  dialog(t, 'yourturn', ['YOUR TURN.'], 0.5, 3.333, { skin: 'light', w: 120, cps: 20 });
+}
+
+// =================================================================== SHOT 2: Caldoria from above (3.33–10.0)
+const WW = 640, WH = 420;
+const world = new Uint8Array(WW * WH);
+const isSea = new Uint8Array(WW * WH);
+const NODES = [[300, 330, 'b'], [322, 308, 'b'], [304, 284, 'g'], [326, 262, 'b'], [350, 242, 'b'], [338, 218, 'b'], [316, 198, 'r']];
+const EXTRA = [[276, 250, 'y'], [254, 230, 'b'], [372, 214, 'b'], [394, 236, 'r'], [292, 176, 'b'], [356, 186, 'y'], [400, 268, 'g'], [262, 296, 'r'], [372, 292, 'b']];
+const ROADS = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [2, 7], [7, 8], [4, 9], [9, 10], [6, 11], [5, 12], [12, 11], [9, 13], [1, 14], [14, 2], [3, 15], [13, 15]];
+const ALLN = [...NODES, ...EXTRA];
+const CASTLE = [334, 152];
+function buildWorld() {
+  const cx = 330, cy = 230;
+  for (let y = 0; y < WH; y++) for (let x = 0; x < WW; x++) {
+    const dx = (x - cx) / 250, dy = (y - cy) / 165; const r = Math.hypot(dx, dy) + (fbm(x / 60, y / 60, 3) - 0.5) * 0.35;
+    let c;
+    if (r > 1.0) { c = r > 1.12 ? C.blue : C.sky; isSea[y * WW + x] = 1; if (r > 1.25 && bay(x, y) < 0.3) c = C.navy; }
+    else if (r > 0.94) c = bay(x, y) < (r - 0.94) * 10 ? C.tan : C.cream;
+    else {
+      const n = fbm(x / 34, y / 34, 9) - 0.5, ang = Math.atan2(dy, dx);
+      const north = -dy + n * 0.4, west = -dx + n * 0.4, east = dx + n * 0.4;
+      if (north > 0.42) { const hgt = north + fbm(x / 14, y / 14, 21) * 0.3; c = hgt > 0.95 ? C.white : hgt > 0.8 ? C.silver : bay(x, y) < (hgt - 0.42) * 2 ? C.slate : C.grey; }
+      else if (west > 0.38) c = bay(x, y) < fbm(x / 9, y / 9, 4) ? C.dgreen : C.mgreen;
+      else if (east > 0.46) c = bay(x, y) < fbm(x / 10, y / 10, 6) ? C.plum : C.pink;
+      else c = bay(x, y) < 0.15 + fbm(x / 12, y / 12, 2) * 0.5 ? C.mgreen : C.green;
+    }
+    world[y * WW + x] = c;
+  }
+  const W_ = (x, y, c) => { x |= 0; y |= 0; if (x >= 0 && y >= 0 && x < WW && y < WH) { world[y * WW + x] = c; isSea[y * WW + x] = 0; } };
+  // trees: round in the jungle and grassland, pines in the mountains
+  for (let gy = 6; gy < WH; gy += 9) for (let gx = 4; gx < WW; gx += 9) {
+    const x = gx + Math.floor(hash(gx, gy, 5) * 6), y = gy + Math.floor(hash(gx, gy, 6) * 6); const c = world[y * WW + x];
+    if (isSea[y * WW + x] || c === C.cream || c === C.tan) continue;
+    const near = ALLN.some(([nx, ny]) => Math.hypot(nx - x, ny - y) < 13) || Math.hypot(CASTLE[0] - x, CASTLE[1] - y + 10) < 34 || ROADS.some(([a, b]) => { const [ax, ay] = ALLN[a], [bx, by] = ALLN[b]; const L = Math.hypot(bx - ax, by - ay), u = clamp(((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / (L * L), 0, 1); return Math.hypot(ax + (bx - ax) * u - x, ay + (by - ay) * u - y) < 8; });
+    if (near) continue;
+    const pr = hash(gx, gy, 7);
+    if (c === C.slate || c === C.grey) { if (pr < 0.35) for (let j = 0; j < 7; j++) for (let i = -((j / 2) | 0); i <= (j / 2 | 0); i++) W_(x + i, y + j, j === 6 && i === 0 ? C.dbrown : i < 0 ? C.dgreen : C.teal); }
+    else if (c === C.white || c === C.silver) continue;
+    else if ((c === C.dgreen || c === C.mgreen && pr < 0.5) || pr < 0.16) {
+      const dark = c === C.dgreen || c === C.mgreen; const T = dark ? [C.teal, C.dgreen, C.mgreen] : (c === C.plum || c === C.pink ? [C.plum0, C.plum, C.pink] : [C.dgreen, C.mgreen, C.green]);
+      for (let j = -3; j <= 2; j++) for (let i = -3; i <= 3; i++) { const d = i * i + j * j; if (d <= 9) W_(x + i, y + j, d >= 7 ? C.ink : (i + j < -1 ? T[2] : i + j > 1 ? T[0] : T[1])); }
+      W_(x, y + 3, C.dbrown); W_(x, y + 4, C.ink);
+    }
+  }
+  // roads: 3 px dirt with a dark edge
+  for (const [a, b] of ROADS) { const [ax, ay] = ALLN[a], [bx, by] = ALLN[b]; const L = Math.hypot(bx - ax, by - ay); for (let k = 0; k <= L; k++) { const x = ax + (bx - ax) * k / L, y = ay + (by - ay) * k / L; for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) { const d = Math.abs(i) + Math.abs(j); if (d <= 1) W_(x + i, y + j, C.tan); else if (d === 2 && world[((y + j) | 0) * WW + ((x + i) | 0)] !== C.tan) W_(x + i, y + j, C.brown); } } }
+  // the village at the start: four little houses
+  for (const [hx, hy, roof] of [[278, 336, C.red], [288, 350, C.sky], [316, 352, C.red], [326, 340, C.orange]]) {
+    for (let j = 0; j < 9; j++) for (let i = 0; i < 10; i++) W_(hx + i, hy + j, i === 0 || i === 9 || j === 8 ? C.ink : j < 4 ? (j === 0 ? C.ink : roof) : (i === 4 && j > 5 ? C.dbrown : C.cream));
+  }
+  // Crownhold: walls, towers, red roofs, a gold bell in the keep (protected gold)
+  const [kx, ky] = CASTLE;
+  const box = (x, y, w, h, c, edge = C.ink) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) W_(x + i, y + j, i === 0 || j === 0 || i === w - 1 || j === h - 1 ? edge : c); };
+  box(kx - 30, ky - 8, 60, 24, C.silver); for (let i = 0; i < 60; i += 4) box(kx - 30 + i, ky - 11, 3, 4, C.silver);
+  for (const tx of [-34, 26]) { box(kx + tx, ky - 20, 9, 37, C.grey); for (let j = 0; j < 7; j++) for (let i = -j; i <= j; i++) W_(kx + tx + 4 + i, ky - 27 + j, j === 6 ? C.ink : i < 0 ? C.dred : C.red); }
+  box(kx - 10, ky - 30, 20, 30, C.silver); for (let j = 0; j < 10; j++) for (let i = -j; i <= j; i++) W_(kx + i, ky - 40 + j, j === 9 ? C.ink : i < 0 ? C.dred : C.red);
+  box(kx - 3, ky - 24, 7, 7, C.ink); for (let j = 0; j < 4; j++) for (let i = -1 - (j >> 1); i <= 1 + (j >> 1); i++) W_(kx + i, ky - 23 + j, C.G1); W_(kx, ky - 19, C.G2);
+  box(kx - 5, ky + 6, 10, 10, C.dbrown); W_(kx, ky - 41, C.ink); for (let j = 0; j < 3; j++) for (let i = 1; i < 6; i++) W_(kx + i, ky - 47 + j, C.red); for (let j = 0; j < 7; j++) W_(kx, ky - 47 + j, C.ink);
+  // spaces
+  for (const [nx, ny, k] of ALLN) {
+    const col = { b: [C.blue, C.sky, C.cyan], r: [C.dred, C.red, C.salmon], g: [C.mgreen, C.green, C.yellow], y: [C.orange, C.gold, C.yellow] }[k];
+    for (let j = -5; j <= 5; j++) for (let i = -5; i <= 5; i++) { if (Math.abs(i) === 5 && Math.abs(j) === 5) continue; const e = Math.max(Math.abs(i), Math.abs(j)); W_(nx + i, ny + j, e === 5 ? C.ink : e === 4 ? col[0] : (i + j < -2 ? col[2] : col[1])); }
+    W_(nx + 6, ny + 6 - 1, C.ink);
+  }
+}
+const route = (t) => { // the hero's world position: six hops on the beat, landing at 9.167
+  const t0 = 4.583, step = BEAT * 2, air = BEAT;
+  let k = Math.floor((t - t0) / step); if (t < t0) k = -1;
+  if (k >= 6) return { x: NODES[6][0], y: NODES[6][1], z: 0, done: 6 };
+  if (k < 0) return { x: NODES[0][0], y: NODES[0][1], z: 0, done: 0 };
+  const u = clamp((t - t0 - k * step) / air, 0, 1), [ax, ay] = NODES[k], [bx, by] = NODES[k + 1];
+  const done = u >= 1 ? k + 1 : k;
+  return { x: ax + (bx - ax) * eio(u), y: ay + (by - ay) * eio(u), z: Math.sin(Math.PI * u) * 12, done, u, k };
+};
+for (let k = 0; k < 6; k++) { ev(4.583 + k * BEAT * 2, 'hop', { n: k }); ev(4.583 + k * BEAT * 2 + BEAT, 'land', { n: k }); }
+ev(9.583, 'alert'); ev(9.583, 'thud');
+ev(3.333, 'bitdrop', { n: 0 }); ev(3.75, 'bitdrop', { n: 1 }); ev(4.167, 'bitdrop', { n: 2 });
+typeEvents(3.6, 18, 50, 2); typeEvents(5.0, 40, 40, 2);
+function camOver(t) { const h = route(Math.min(t, 10)); return [clamp(Math.round(h.x - 160), 0, WW - W), clamp(Math.round(h.y - 96), 0, WH - H)]; }
+function shotWorld(t) {
+  const [cx, cy0] = camOver(t); const cy = cy0 + shake(t, 9.583);
+  // the sea moves: swells drift across the water pixels
+  for (let y = 0; y < H; y++) { const wy = y + cy; if (wy < 0 || wy >= WH) continue; for (let x = 0; x < W; x++) { const wx = x + cx, i = wy * WW + wx; let c = world[i];
+    if (isSea[i]) { const s = Math.sin(wx * 0.11 + wy * 0.05 + Math.floor(t * 8) * 0.35) + Math.sin(wy * 0.31 - Math.floor(t * 8) * 0.5); if (s > 1.55) c = C.white; else if (s > 1.2 && bay(wx, wy) < 0.5) c = C.cyan; }
+    fb[y * W + x] = c; } }
+  // rivals on their spaces
+  const bob = (Math.floor(t * 4) % 2);
+  spr('rival1_o', ALLN[10][0] - cx, ALLN[10][1] - cy - 2 - bob);
+  spr('rival2_o', ALLN[13][0] - cx, ALLN[13][1] - cy - 2 - ((bob + 1) % 2));
+  // the hero
+  const h = route(t); const hx = h.x - cx, hy = h.y - cy;
+  for (let i = -6; i <= 6; i++) if (bay(hx + i, hy + 3) < 0.6) px(hx + i, hy + 3, C.ink);
+  spr('hero_o', hx, hy + 2 - Math.round(h.z) - (h.z ? 0 : bob));
+  // the die rises off the board and becomes the step counter
+  if (t < 4.6) {
+    const u = seg(t, 3.333, 4.4); const dy = hy - 14 - eo(u) * 18;
+    const hs = Math.max(4, Math.round(11 - eo(u) * 6));
+    drawDie(hx, dy, hs, 0, 6, 1, 1);
+  } else if (t < 9.17) {
+    const left = 6 - h.done; const s = String(left), w = tw(s) + 6;
+    win(Math.round(hx - w / 2), Math.round(hy - 40 - h.z), w, 13);
+    text(s, Math.round(hx - w / 2) + 3, Math.round(hy - 37 - h.z), C.G2);
+  }
+  if (t >= 9.583) { // "!"
+    const u = seg(t, 9.583, 9.75); const lift = Math.round((1 - eo(u)) * 6);
+    win(Math.round(hx - 5), hy - 42 + lift, 11, 13); text('!', Math.round(hx), hy - 39 + lift, C.red);
+  }
+  topwin(t, 'round', 'CALDORIA · ROUND 1', 3.6, 10.0);
+  dialog(t, 'roll', ['ROLL THE DIE.', 'EVERY SPACE DOES SOMETHING.'], 5.0, 10.0, { cps: 40 });
+}
+// the palette flood: colour returns from the die outward, 4 colours → 8-bit → 16-bit, through a dither wave
+function floodLUT(t) {
+  const u = seg(t, 3.333, 4.6); if (u >= 1) return null;
+  const h = route(t), [cx, cy] = camOver(t); const ox = h.x - cx, oy = h.y - cy - 14;
+  const r = eo(u) * 420;
+  return (x, y) => { const d = Math.hypot(x - ox, y - oy) + bay(x, y) * 26; return d < r - 60 ? LUT16 : d < r ? LUT8 : LUT4; };
+}
+
+// =================================================================== the encounter swirl (10.0–10.833)
+const swirlSrc = new Uint8Array(W * H);
+function swirl(t) {
+  const s = seg(t, 10.0, 10.833);
+  const h = route(10), [cx, cy] = camOver(10); const ox = h.x - cx, oy = h.y - cy - 10;
+  const block = 1 + Math.floor(s * s * 9);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const bx = Math.floor(x / block) * block, by = Math.floor(y / block) * block;
+    const dx = bx - ox, dy = by - oy, r = Math.hypot(dx, dy), a = Math.atan2(dy, dx) + 7 * Math.pow(s, 1.6) * Math.max(0, 1 - r / 260);
+    let sx = Math.round(ox + Math.cos(a) * r), sy = Math.round(oy + Math.sin(a) * r);
+    sx = clamp(sx, 0, W - 1); sy = clamp(sy, 0, H - 1);
+    let c = swirlSrc[sy * W + sx];
+    if (bay(x, y) < (s - 0.55) * 2.4) c = C.white;
+    fb[y * W + x] = c;
+  }
+}
+ev(10.0, 'swirl');
+
+// =================================================================== SHOT 3: battle (10.833–18.333)
+const bbg = new Uint8Array(W * H);
+function buildBattle() {
+  const save = fb.slice();
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    let c;
+    if (y < 92) { const u = y / 92; c = bay(x, y) < u * 1.2 - 0.1 ? (u > 0.6 ? C.mgreen : C.dgreen) : (u > 0.6 ? C.dgreen : C.teal); }
+    else { const u = (y - 92) / 88; c = bay(x, y) < 0.25 + fbm(x / 10, y / 6, 31) * 0.5 - u * 0.2 ? C.green : C.mgreen; if (y > 104 && y < 124) c = bay(x, y) < 0.6 ? C.tan : C.brown; if (y === 104 || y === 123) c = C.dbrown; }
+    fb[y * W + x] = c;
+  }
+  // back canopy and trunks (two depths)
+  for (let x = 0; x < W; x++) { const top = 34 + Math.round(Math.sin(x * 0.07) * 6 + Math.sin(x * 0.19 + 1) * 4 + fbm(x / 12, 0, 40) * 10); for (let y = top; y < 92; y++) if (bay(x, y) < 0.85) fb[y * W + x] = y === top ? C.ink : C.teal; }
+  for (const tx of [22, 70, 128, 196, 250, 300]) { const w = 7 + (tx % 3); for (let y = 0; y < 100; y++) for (let i = 0; i < w; i++) fb[y * W + tx + i] = i === 0 || i === w - 1 ? C.ink : i < 3 ? C.dbrown : C.plum0; for (let i = -6; i < w + 6; i++) for (let j = 0; j < 4; j++) if (tx + i >= 0 && tx + i < W && bay(tx + i, 98 + j) < 0.7 - j * 0.2) fb[(98 + j) * W + tx + i] = C.dbrown; }
+  for (let x = 0; x < W; x++) { const top = 6 + Math.round(Math.sin(x * 0.05 + 2) * 5 + fbm(x / 9, 3, 41) * 12); for (let y = 0; y < top; y++) fb[y * W + x] = y === top - 1 ? C.ink : bay(x, y) < 0.5 ? C.dgreen : C.teal; }
+  // hanging vines
+  for (const vx of [44, 101, 160, 228, 281]) { const L = 26 + (vx % 17); for (let y = 0; y < L; y++) { const x = vx + Math.round(Math.sin(y * 0.3) * 1.5); fb[y * W + x] = C.mgreen; if (y % 6 === 3) { fb[y * W + x + 1] = C.green; fb[y * W + x - 1] = C.green; } } }
+  // foreground tufts
+  for (let x = 0; x < W; x += 13) { const y = 160 + ((x * 7) % 15); for (let j = 0; j < 5; j++) { fb[(y - j) * W + x] = C.dgreen; fb[(y - j + 1) * W + x + 2] = C.mgreen; } }
+  bbg.set(fb); fb.set(save);
+}
+const HERO_X = 238, FOE_X = 80, FLOOR = 121;
+ev(10.833, 'battle');
+typeEvents(10.9, 17, 50, 2);
+ev(11.667, 'cursor'); ev(12.5, 'cursor'); ev(13.333, 'select'); ev(13.75, 'stop'); ev(13.958, 'swish'); ev(14.167, 'hit');
+for (let k = 0; k < 6; k++) ev(14.4 + k / 12, 'ko'); ev(14.9, 'vanish');
+ev(15.0, 'levelup'); ev(15.625, 'stat'); ev(15.833, 'stat'); ev(16.042, 'stat'); ev(16.25, 'stat');
+typeEvents(14.167, 13, 50, 3);
+function shotBattle(t) {
+  fb.set(bbg);
+  const sh = shake(t, 14.167);
+  // the goblin: idle breath (1 px, stepped), knockback, KO blink, dissolve
+  if (t < 14.9 + 0.5) {
+    const kb = t >= 14.167 ? Math.round(eo(seg(t, 14.167, 14.3)) * -5) : 0;
+    const breath = Math.floor(t * 2.4) % 2;
+    const blink = t >= 14.4 && t < 14.9 && Math.floor((t - 14.4) * 12) % 2 === 0;
+    const hide = seg(t, 14.9, 15.3);
+    const flash = t >= 14.167 && t < 14.25;
+    if (!blink) spr('goblin', FOE_X + kb + sh, FLOOR - breath, { white: flash, hide });
+  }
+  // the hero: anticipation, lunge, return, victory hop
+  let hx = HERO_X, hy = FLOOR;
+  if (t >= 13.75 && t < 13.958) hx = HERO_X + Math.round(eo(seg(t, 13.75, 13.958)) * 4);
+  else if (t >= 13.958 && t < 14.167) hx = HERO_X + 4 - Math.round(ei(seg(t, 13.958, 14.167)) * 118);
+  else if (t >= 14.167 && t < 14.3) hx = HERO_X - 114;
+  else if (t >= 14.3 && t < 14.62) hx = HERO_X - 114 + Math.round(eio(seg(t, 14.3, 14.62)) * 114);
+  if (t >= 15.0 && t < 15.42) hy = FLOOR - Math.round(Math.sin(Math.PI * seg(t, 15.0, 15.42)) * 14);
+  const hb = t < 15 ? Math.floor(t * 2.4 + 1) % 2 : 0;
+  spr('hero_b', hx + sh, hy - hb, { flip: true });
+  // the slash
+  if (t >= 14.125 && t < 14.3) { const k = Math.floor((t - 14.125) * 24); for (let i = -16; i < 16; i++) { const x = FOE_X + i + sh, y = 92 + Math.round(i * 0.9); for (let w = -1; w <= 1; w++) px(x + w, y, k < 2 ? C.white : C.G2); } }
+  // damage number
+  if (t >= 14.2 && t < 15.3) { const u = seg(t, 14.2, 14.5); const y = 58 - Math.round(eo(u) * 12) + Math.round(Math.max(0, Math.sin(seg(t, 14.5, 14.7) * Math.PI)) * 3); text('36', FOE_X - 6, y, (r) => r < 3 ? C.G2 : C.G1, { outline: true }); reg('dmg', '36', FOE_X - 7, y - 1, 13, 9, { pass: true }); }
+  // sparkles of the level-up
+  if (t >= 15.0 && t < 17.6) for (let k = 0; k < 14; k++) { const a = k * 2.4 + t * 2, r = 18 + (k % 4) * 5 + Math.sin(t * 3 + k) * 3; const x = Math.round(hx + Math.cos(a) * r), y = Math.round(hy - 22 + Math.sin(a) * r * 0.8); if ((Math.floor(t * 12) + k) % 3) { px(x, y, C.G2); px(x + 1, y, C.G1); px(x - 1, y, C.G1); px(x, y + 1, C.G1); px(x, y - 1, C.G1); } }
+  // windows: status (left) and commands (right), sliding up
+  if (t >= 11.25 && t < 15.0) {
+    const s = Math.round((1 - eo(seg(t, 11.25, 11.6))) * 52);
+    win(4, 130 + s, 172, 46); text('DREAMER', 13, 138 + s, C.white, { shadow: true }); text('HP', 70, 138 + s, C.G2, { shadow: true }); text('90/90', 84, 138 + s, C.white, { shadow: true });
+    rect(116, 139 + s, 52, 5, C.ink); rect(117, 140 + s, 50, 3, C.green);
+    text('GOBLIN', 13, 154 + s, C.white, { shadow: true }); const gh = t < 14.167 ? 50 : t < 14.45 ? Math.round(50 * (1 - seg(t, 14.167, 14.45))) : 0;
+    rect(116, 155 + s, 52, 5, C.ink); if (gh) rect(117, 156 + s, gh, 3, C.red);
+    reg('stat', 'DREAMER HP 90/90 GOBLIN', 4, 130, 172, 46, { pass: true });
+    win(180, 130 + s, 136, 46);
+    const items = ['ATTACK', 'DEFEND', 'COUNTER', 'BARGAIN'];
+    const sel = t < 12.5 ? 1 : 0; const flash = t >= 13.333 && t < 13.6 && Math.floor(t * 16) % 2 === 0;
+    items.forEach((s2, k) => { const col = k === sel && flash ? C.G2 : C.white; const xx = k < 2 ? 200 : 260, yy = 138 + (k % 2) * 16 + s; text(s2, xx, yy, col, { shadow: true }); });
+    if (t >= 11.667) { const bobc = t < 13.333 && Math.floor(t * 4) % 2 ? 1 : 0; text('▶', 192 - bobc, 138 + sel * 16 + s, C.G2, { shadow: true }); }
+    reg('cmds', items.join(' '), 180, 130, 136, 46, { pass: true });
+  }
+  // the timing bar: stops in the green
+  if (t >= 13.333 && t < 14.1) {
+    win(108, 26, 104, 17);
+    for (let i = 0; i < 88; i++) { const c = i >= 56 && i < 64 ? C.green : i < 20 || i > 76 ? C.dred : C.blue; rect(116 + i, 32, 1, 5, c); }
+    const m = t < 13.75 ? Math.round(seg(t, 13.36, 13.75) * 59) : 59; const fl = t >= 13.75 && Math.floor(t * 16) % 2;
+    rect(115 + m, 29, 3, 11, fl ? C.G2 : C.white); px(116 + m, 29, C.ink); px(116 + m, 39, C.ink);
+  }
+  topwin(t, 'appear', 'A GOBLIN APPEARS!', 10.9, 13.958);
+  topwin(t, 'crit', 'CRITICAL HIT!', 14.167, 17.0);
+  // LEVEL UP window over the left third (where the goblin stood)
+  if (t >= 15.0) {
+    const s = Math.round((1 - eo(seg(t, 15.0, 15.3))) * -150); const x = 22 + s;
+    win(x, 40, 132, 82);
+    text('LEVEL UP!', x + 14, 48, (r) => r < 2 ? C.G2 : r < 5 ? C.G1 : C.G3, { sc: 2, outline: true });
+    const rows = [['LV', '1', '2', 15.625], ['HP', '90', '98', 15.833], ['ATK', '2', '3', 16.042], ['TOLL', '100', '100', 16.25]];
+    rows.forEach(([k, a, b, tt], i) => { const y = 70 + i * 12; text(k, x + 12, y, C.silver, { shadow: true }); text(a, x + 54, y, C.white, { shadow: true }); if (a !== b) { text('>', x + 78, y, C.grey); if (t >= tt) text(b, x + 90, y - Math.round((1 - eo(seg(t, tt, tt + 0.12))) * 3), C.G2, { shadow: true }); } });
+    reg('lvl', 'LEVEL UP!', x + 12, 46, 110, 18); reg('lvlrows', 'LV 1 > 2 HP 90 > 98 ATK 2 > 3 TOLL 100', x, 66, 132, 54, { pass: true });
+  }
+}
+
+// =================================================================== SHOT 4: the road to Crownhold (18.333–23.333)
+const RW = 720, KX = 304;
+const sky = new Uint8Array(W * H), far = new Uint8Array(RW * H), mid = new Uint8Array(RW * H), road = new Uint8Array(RW * H);
+function buildRoad() {
+  // dusk sky: navy → plum → pink → orange at the horizon, banded by Bayer
+  const bands = [C.dnavy, C.navy, C.plum, C.pink, C.salmon, C.orange, C.gold];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const u = clamp(y / 104, 0, 1) * (bands.length - 1); const k = Math.floor(u), f = u - k; sky[y * W + x] = bay(x, y) < f ? bands[Math.min(k + 1, bands.length - 1)] : bands[k]; }
+  for (let i = 0; i < 40; i++) { const x = Math.floor(hash(i, 1, 90) * W), y = Math.floor(hash(i, 2, 90) * 40); sky[y * W + x] = C.white; }
+  far.fill(255); mid.fill(255); road.fill(255);
+  for (let x = 0; x < RW; x++) { // far mountains (0.25×)
+    const top = 62 + Math.round(Math.abs(((x * 0.9) % 120) - 60) * 0.6 + fbm(x / 30, 0, 51) * 14);
+    for (let y = top; y < H; y++) far[y * RW + x] = y < top + 4 && bay(x, y) < 0.5 ? C.slate : C.navy;
+    const t2 = 88 + Math.round(Math.sin(x * 0.03) * 7 + fbm(x / 14, 0, 52) * 8); // hills (0.55×)
+    for (let y = t2; y < H; y++) mid[y * RW + x] = y === t2 ? C.ink : bay(x, y) < 0.3 + (y - t2) / 60 ? C.teal : C.dgreen;
+    for (let y = 104; y < H; y++) { let c = y < 128 ? (bay(x, y) < 0.3 + fbm(x / 8, y / 4, 60) * 0.5 ? C.mgreen : C.green) : y < 142 ? (bay(x, y) < 0.55 ? C.tan : C.brown) : (bay(x, y) < 0.4 ? C.dgreen : C.mgreen); if (y === 128 || y === 141) c = C.dbrown; if (y >= 129 && y < 141 && hash(x, y, 61) < 0.03) c = C.grey; road[y * RW + x] = c; }
+    if (x % 37 === 5) for (let j = 0; j < 6; j++) { road[(126 - j) * RW + x] = C.dgreen; road[(127 - j) * RW + x + 2] = C.mgreen; }
+  }
+  // Crownhold on the hills ahead: walls, towers, the bell tower (bell in protected gold)
+  const P = (x, y, c) => { if (x >= 0 && x < RW && y >= 0 && y < H) mid[y * RW + x] = c; };
+  const box = (x, y, w, h, c) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) P(x + i, y + j, i === 0 || j === 0 || i === w - 1 ? C.ink : (i < 3 ? C.silver : c)); };
+  const roof = (cx, y, hw, ht) => { for (let j = 0; j < ht; j++) { const w = Math.round(hw * j / ht); for (let i = -w; i <= w; i++) P(cx + i, y + j, Math.abs(i) === w ? C.ink : i < 0 ? C.red : C.dred); } };
+  const K = KX;
+  box(K - 70, 70, 150, 40, C.grey); for (let i = 0; i < 150; i += 8) box(K - 70 + i, 64, 5, 7, C.grey);
+  for (const [tx, th] of [[-86, 64], [76, 64], [-30, 84], [30, 84]]) { box(K + tx, 110 - th, 18, th, C.grey); roof(K + tx + 9, 110 - th - 18, 11, 18); for (let j = 0; j < 3; j++) box(K + tx + 6, 110 - th + 12 + j * 16, 6, 8, C.ink); }
+  box(K - 14, 18, 28, 92, C.grey); roof(K, 0, 17, 18);
+  box(K - 8, 30, 16, 16, C.ink);
+  box(K - 12, 86, 24, 24, C.dbrown);
+  for (let i = 0; i < 6; i++) P(K, -1 - i, C.ink);
+}
+const bellSwing = (t) => { let a = 0; for (const b of [19.167, 21.667]) if (t >= b) a += Math.sin((t - b) * 9) * Math.exp(-(t - b) * 1.6) * 0.5; return a; };
+function bell(cx, cy, a) { for (let j = 0; j < 10; j++) for (let i = -6; i <= 6; i++) { const w = 2 + j * 0.45; if (Math.abs(i) > w) continue; const x = Math.round(cx + i * Math.cos(a) - j * Math.sin(a)), y = Math.round(cy + i * Math.sin(a) + j * Math.cos(a)); px(x, y, Math.abs(i) > w - 1 || j === 9 ? C.ink : i < -1 ? C.G2 : C.G1); } }
+ev(19.167, 'bell'); ev(21.667, 'bell');
+typeEvents(19.3, 31, 40, 2);
+for (let k = 0; k < 12; k++) ev(19.2 + k * BEAT, 'step', { v: 0.4 });
+const roadCam = (t) => Math.round(eio(seg(t, 18.333, 23.333)) * 210 + (t - 18.333) * 12);
+function shotRoad(t) {
+  fb.set(sky);
+  const cx = roadCam(t);
+  const lay = (L, k) => { const ox = Math.round(cx * k); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const wx = x + ox; if (wx >= RW) continue; const c = L[y * RW + wx]; if (c !== 255) fb[y * W + x] = c; } };
+  lay(far, 0.25); lay(mid, 0.55);
+  bell(KX - Math.round(cx * 0.55), 32, bellSwing(t));
+  lay(road, 1);
+  // walkers on the road (feet at y 136): the hero walks; two rivals overtake
+  const step = Math.floor(t * 8) % 2;
+  spr('hero_s', 118, 136 - step);
+  const r1 = -20 + Math.max(0, t - 19.4) * 66, r2 = -20 + Math.max(0, t - 20.7) * 92;
+  spr('rival1', r1, 137 - (Math.floor(t * 10) % 2));
+  spr('rival2', r2, 140 - (Math.floor(t * 10 + 1) % 2));
+  dialog(t, 'race', ['RACE YOUR RIVALS', 'TO THE PALACE!'], 19.3, 23.333, { y: 142, h: 34, w: 170 });
+}
+
+// =================================================================== SHOT 5: title (23.333–30)
+ev(23.333, 'resolve'); ev(27.4, 'start');
+function shotTitle(t) {
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const u = y / H; fb[y * W + x] = bay(x, y) < u * 1.4 - 0.25 ? (u > 0.65 ? C.blue : C.navy) : (u > 0.65 ? C.navy : C.dnavy); }
+  for (let i = 0; i < 60; i++) { const x = Math.floor(hash(i, 3, 70) * W), y = Math.floor(hash(i, 4, 70) * 120); if ((Math.floor(t * 4) + i) % 5) px(x, y, hash(i, 5, 70) < 0.2 ? C.G2 : C.silver); }
+  for (let x = 0; x < W; x++) { const top = 140 + Math.round(Math.sin(x * 0.035 + 1) * 6 + fbm(x / 16, 0, 80) * 10); for (let y = top; y < H; y++) fb[y * W + x] = y === top ? C.ink : bay(x, y) < 0.35 ? C.navy : C.ink; }
+  for (const [x0, h0] of [[40, 16], [262, 12]]) for (let j = 0; j < h0; j++) for (let i = 0; i < 5; i++) px(x0 + i, 146 - j, C.ink);
+  // the logo badge resolves through a mosaic on the downbeat
+  const mb = t < 24.1 ? Math.max(1, Math.round(14 * (1 - eo(seg(t, 23.333, 24.1))))) : 1;
+  sprMosaic('logo', 12, 34, mb);
+  // the title, 2× with an ink outline and a gold row gradient, Bayer-dissolved in
+  const hide = 1 - seg(t, 24.2, 24.7);
+  const gold = (r) => [C.G2, C.G2, C.G1, C.G1, C.G3, C.G3, C.rust][r];
+  if (t >= 24.2) {
+    const lines = ['KINGDOM OF THE', 'NEVER ENDING', 'TOLL']; lines.forEach((l, k) => { const x = 118 + ((196 - tw(l, 2)) >> 1); text(l, x, 22 + k * 19, gold, { sc: 2, outline: true, hide }); });
+    reg('title', lines.join(' '), 112, 18, 204, 58);
+  }
+  if (t >= 24.8) { const s = 'MIRACLEBORN · CHAPTER 1: CALDORIA'; const x = 118 + ((196 - tw(s)) >> 1); text(s, x, 84, C.silver, { shadow: true, hide: 1 - seg(t, 24.8, 25.1) }); reg('sub', s, x, 84, tw(s), 8); }
+  if (t >= 25.8) {
+    const s = Math.round((1 - eo(seg(t, 25.8, 26.1))) * 60);
+    win(124, 100 + s, 184, 34);
+    const a = 'PLAY FREE IN YOUR BROWSER', b = 'SOLO OR WITH FRIENDS';
+    text(a, 124 + ((184 - tw(a)) >> 1), 108 + s, C.G2, { shadow: true }); text(b, 124 + ((184 - tw(b)) >> 1), 120 + s, C.white, { shadow: true });
+    reg('cta', a + ' ' + b, 124, 100, 184, 34);
+  }
+  if (t >= 27.4) {
+    const s = 'PRESS START', w = tw(s), x = (W - w) >> 1, y = 152;
+    text(s, x, y, C.white, { outline: true });
+    if (Math.floor((t - 27.4) * 3) % 2 === 0) { text('▶', x - 12, y, C.G2, { outline: true }); text('◀', x + w + 8, y, C.G2, { outline: true }); }
+    drawDie(x - 30, y + 3 - (Math.floor(t * 4) % 2), 6, 0, 6, 1, 1);
+    reg('start', s, x, y, w, 8);
+  }
+}
+
+// =================================================================== timeline
+function frame(t) {
+  TX = [];
+  let lut = LUT16, perPx = null;
+  if (t < 3.333) { shotDie(t); lut = LUT4; }
+  else if (t < 10.0) { shotWorld(t); perPx = floodLUT(t); }
+  else if (t < 10.833) { shotWorld(10.0 - 1e-4); swirlSrc.set(fb); TX = []; swirl(t); }
+  else if (t < 18.333) { shotBattle(t); if (t < 11.05) { const s = seg(t, 10.833, 11.05); for (let i = 0; i < W * H; i++) if (bay(i % W, (i / W) | 0) >= s) fb[i] = C.white; } }
+  else if (t < 23.333) shotRoad(t);
+  else shotTitle(t);
+  const d = img.data;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; const L = perPx ? perPx(x, y) : lut; const c = L[fb[i]]; const o = i * 4; d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255; }
+  sctx.putImageData(img, 0, 0);
+  ctx.drawImage(small, 0, 0, W, H, 0, 0, OW, OH);
+}
+window.render = (t) => frame(clamp(t, 0, DUR - 1e-4));
+window.TEXTS = (t) => { frame(clamp(t, 0, DUR - 1e-4)); return TX.map((x) => ({ ...x })); };
+EV.sort((a, b) => a.t - b.t);
+window.EV = EV;
+fetch('art/sprites.json').then((r) => r.json()).then((j) => {
+  for (const k in j) SPR[k] = decode(j[k]);
+  buildWorld(); buildBattle(); buildRoad();
+  const q = new URLSearchParams(location.search); if (q.has('t')) render(+q.get('t'));
+  window.READY = true;
+});
+</script></body></html>

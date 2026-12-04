@@ -1,0 +1,52 @@
+# Keys and passwords
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Built, downloaded or generated: rebuilt from the source, or too big for GitHub
+node_modules/
+.venv/
+venv/
+__pycache__/
+.godot/
+.import/
+build/
+builds/
+dist/
+out/
+backups/
+*.exe
+*.dll
+*.pck
+*.zip
+*.7z
+*.rar
+*.log
+
+# Videos and raw recordings (keep them on the computer or in a release)
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+
+# Windows
+desktop.ini
+Thumbs.db
+
+# Rendered frames, raw recordings, screenshots and downloaded asset packs: big, and made again from the source
+raw/
+frames/
+clips/
+media/
+screenshots/
+assets-source/
+*.wav
+*.blend
+*.blend1
+*.fbx
+
+# Live player accounts written by the server (personal data, changes as people play)
+server/data/

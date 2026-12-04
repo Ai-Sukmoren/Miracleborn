@@ -1,0 +1,250 @@
+# Season 0 update (22 Nov 2026): hex map, life jobs, special hexes, tutorial. Written by tools/patches/apply_i18n_1122.py
+P	Plain	平原
+P	Forest	森林
+P	Highland	高地
+P	Desert	沙漠
+P	Water	水域
+P	Deep Water	深水
+P	Poison Marsh	毒沼
+P	Snow	雪地
+P	Lava	熔岩
+P	Ruin	遗迹
+P	Dungeon Floor	地牢
+P	Town	城镇
+P	Workshop	工坊
+P	Guild Hall	公会大厅
+P	Camp	营地
+P	Magic Loot Box	魔法宝盒
+P	Locked Chest	上锁的宝箱
+P	Boss Lair	首领巢穴
+P	Resource Node	资源点
+P	Portal	传送门
+P	Walk all {0} steps (Water costs 2). Tap a glowing hex to go there.	必须走满 {0} 步（走进水域消耗 2 点）。点击发光的格子前往。
+P	Walk all {0} step (Water costs 2). Tap a glowing hex to go there.	必须走满 {0} 步（走进水域消耗 2 点）。点击发光的格子前往。
+P	{0} is choosing where to go…	{0} 正在选择去处…
+P	{0}, the Town Guardian, holds this town	城镇守护者{0}占据着这座城镇
+P	Botanist	植物学家
+P	Miner	矿工
+P	Fisher	渔夫
+P	Carpenter	木匠
+P	Blacksmith	铁匠
+P	Armorer	甲匠
+P	Goldsmith	金匠
+P	Leatherworker	皮匠
+P	Weaver	织工
+P	Alchemist	炼金术士
+P	Culinarian	厨师
+P	Novice	新手
+P	Adept	熟练
+P	Expert	专家
+P	Master	大师
+P	Grandmaster	宗师
+P	Ore	矿石
+P	Stone	石头
+P	Gem	宝石
+P	Ingot	金属锭
+P	Fish	鱼
+P	Shell	贝壳
+P	Pearl	珍珠
+P	Log	原木
+P	Sap	树液
+P	Heartwood	心材
+P	Moonleaf	月叶
+P	Raw Hide	生皮
+P	Bone	骨头
+P	Fang	獠牙
+P	Venom	毒液
+P	Log or Sap	原木或树液
+P	Cotton or Herb	棉花或草药
+P	Herb or Sap	草药或树液
+P	Ore or Stone	矿石或石头
+P	Fish or Shell	鱼或贝壳
+P	Timber	木材
+P	Cotton field	棉田
+P	Herb patch	药草丛
+P	Ore vein	矿脉
+P	Fishing spot	钓鱼点
+P	Oak Stool	橡木凳
+P	Carved Chest	雕花木箱
+P	Riveted Bracers	铆钉护腕
+P	Copper Ring	铜戒指
+P	Pearl Brooch	珍珠胸针
+P	Leather Satchel	皮挎包
+P	Silk Scarf	丝巾
+P	Bottled Elixir	瓶装灵药
+P	Grilled Fish	烤鱼
+P	Herb Stew	草药炖菜
+P	Bell Feast	钟声盛宴
+P	Artisan's Tools	工匠工具
+P	Harvester's Kit	采集者工具包
+P	Craft, sell and repair	制作、出售与修理
+P	Your materials:	你的材料：
+P	none yet. Gather on the map and hunt monsters.	还没有。到地图上采集，或去狩猎怪物。
+P	Mastery {0}	精通 {0}
+P	Mastery	精通
+P	{0} recipes you can make now	现在可制作 {0} 个配方
+P	{0} recipe you can make now	现在可制作 {0} 个配方
+P	Sell goods	出售货物
+P	{0} to sell	可出售 {0} 件
+P	market tax {0}%	市场税 {0}%
+P	Nothing to sell yet. Craft trade goods first.	还没有可卖的东西。先制作一些货物。
+P	Repair gear	修理装备
+P	Fights wear your weapon and armor; worn out, they give nothing.	战斗会磨损你的武器和护甲；磨损殆尽后不再提供属性。
+P	Your gear is in good shape.	你的装备状况良好。
+P	Commission: {0} {1} for {2}	委托：{0} 个{1}，报酬 {2}
+P	Recipes	配方
+P	{0} · licensed.	{0} · 已获执照。
+P	No Guild License: recipes up to Lv 5, and the job stops at Lv 5. Take the license quest at any Guild Hall.	没有公会执照：只能制作 5 级以下的配方，职业也停在 5 级。到任意公会大厅接取执照任务。
+P	Quick Craft	快速制作
+P	Quick Craft or Timing Box	快速制作或计时框
+P	Timing Box	计时框
+P	Quick Craft (Mastery)	快速制作（精通）
+P	needs the license	需要执照
+P	needs Lv {0}	需要 {0} 级
+P	you have one	你已经有了
+P	Recipe Lv {0} · difficulty {1}.	配方等级 {0} · 难度 {1}。
+P	A failed craft loses half the materials.	制作失败会损失一半材料。
+P	Quick Craft · {0}%	快速制作 · {0}%
+P	A percentage roll.	按百分比判定。
+P	Your Mastery is high enough to skip the Timing Box.	你的精通足够高，可以跳过计时框。
+P	Stop the marker in the box.	把指针停在框内。
+P	Try for High Grade	挑战高品质
+P	Always a Timing Box. A Perfect stop adds +25% to the High Grade chance. High Grade sells for 1.5×.	总是使用计时框。停在“完美”处，高品质几率 +25%。高品质可卖 1.5 倍价钱。
+P	Always a Timing Box. A Perfect stop adds +25% to the High Grade chance. High Grade makes two.	总是使用计时框。停在“完美”处，高品质几率 +25%。高品质会做出两份。
+P	The craft fails	制作失败
+P	Half the materials are lost:	损失了一半材料：
+P	Tap to stop the marker in the box. The bright middle is Perfect.	点击，让指针停在框内。中间的亮处是“完美”。
+P	Perfect!	完美！
+P	In the box.	在框内。
+P	Missed.	没停中。
+P	Market	市场
+P	Market tax {0}%. High Grade (✨) sells for 1.5×.	市场税 {0}%。高品质（✨）可卖 1.5 倍价钱。
+P	Market tax {0}%. High Grade (✨) sells for 1.5×. The market is flooded with your goods: buyers pay half until you earn more from fighting.	市场税 {0}%。高品质（✨）可卖 1.5 倍价钱。市场上你的货物太多了：在你从战斗中赚到更多钱之前，买家只付一半价钱。
+P	Sell one for {0}	卖一件得 {0}
+P	Fine	精品
+P	Quantity	数量
+P	{0} common	{0} 个普通
+P	One rare material, for the better recipes.	一份稀有材料，用于更好的配方。
+P	Needs the {0} Guild License (any Guild Hall).	需要{0}的公会执照（任意公会大厅）。
+P	A rich Resource Node. Gather here instead of exploring the hex? {0} uses left.	丰富的资源点。在这里采集，代替探索这个格子？还剩 {0} 次。
+P	A rich Resource Node. Gather here instead of exploring the hex? {0} use left.	丰富的资源点。在这里采集，代替探索这个格子？还剩 {0} 次。
+P	Gather here? {0} uses left.	在这里采集？还剩 {0} 次。
+P	Explore the hex instead	改为探索这个格子
+P	Guild Licenses	公会执照
+P	Level	等级
+P	Rank	段位
+P	License	执照
+P	A license quest is short and free; you can have one at a time. Without a license a job stops at Lv 5 and makes only basic recipes. Ranks: Novice (Lv 1) → Adept (Lv 10) → Expert (Lv 20) → Master (Lv 30) → Grandmaster (Lv 40).	执照任务很短，而且免费；一次只能接一个。没有执照的职业最高只能到 5 级，只能做基础配方。段位：新手（1 级）→ 熟练（10 级）→ 专家（20 级）→ 大师（30 级）→ 宗师（40 级）。
+P	Current quest:	当前任务：
+P	Drop the current quest	放弃当前任务
+P	{0} license quest	{0}执照任务
+P	Plain or Forest	平原或森林
+P	gather {0} times as a {1} ({2}, or a Resource Node)	以{1}身份采集 {0} 次（{2}，或资源点）
+P	gather {0} times as a {1} ({2}, or a Resource Node) ({3}/{4}).	以{1}身份采集 {0} 次（{2}，或资源点）（{3}/{4}）。
+P	craft {0} recipes as a {1} (any Workshop)	以{1}身份制作 {0} 个配方（任意工坊）
+P	craft {0} recipes as an {1} (any Workshop)	以{1}身份制作 {0} 个配方（任意工坊）
+P	craft {0} recipes as a {1} (any Workshop) ({2}/{3}).	以{1}身份制作 {0} 个配方（任意工坊）（{2}/{3}）。
+P	craft {0} recipes as an {1} (any Workshop) ({2}/{3}).	以{1}身份制作 {0} 个配方（任意工坊）（{2}/{3}）。
+P	{0} license quest: {1}/{2}	{0}执照任务：{1}/{2}
+P	Life-job levels, ranks and Guild License quests.	生活职业等级、段位和公会执照任务。
+P	Craft with your life jobs, sell goods, repair gear, take a paid commission.	用生活职业制作、出售货物、修理装备、接取有偿委托。
+P	A fire, a bedroll and a quiet night. +{0} HP, Toll +5.	一堆篝火、一卷铺盖、一个安静的夜晚。生命 +{0}，理智 +5。
+P	The box clicks open	宝盒咔嗒一声打开了
+P	A spell scroll: {0}. {1}	一张法术卷轴：{0}。{1}
+P	A warm glow: {0} up for {1} turns.	一阵暖光：{0} 提升，持续 {1} 回合。
+P	Iron bands and a heavy lock. You need a Lock pick (the Item Shop sells them, and a Blacksmith can make one).	铁箍和一把沉重的锁。你需要开锁器（道具店有卖，铁匠也能打造）。
+P	Use your Lock pick?	使用开锁器？
+P	The lock pick breaks either way. Locked chests hold more than ordinary ones.	无论如何开锁器都会断。上锁的宝箱比普通宝箱装得更多。
+P	Pick the lock	撬锁
+P	Leave it	不管它
+P	Inside: {0} and a {1}.	里面有：{0}和一个{1}。
+P	{0}, Lair Boss	{0}（巢穴首领）
+P	Low	低
+P	Mid	中
+P	High	高
+P	Tank	坦克
+P	Bruiser	重击者
+P	Mage	法师
+P	Skirmisher	游击者
+P	Balanced	均衡
+P	A {0} of the {1} tier (Lv {2}). HP {3}, ATK {4}, DEF {5}. Win for a double reward and +2 Renown.	{1}级的{0}（等级 {2}）。生命 {3}，攻击 {4}，防御 {5}。获胜可得双倍奖励和 +2 声望。
+P	Bones and cold ashes. The lair's master returns in {0} rounds.	只剩白骨和冷灰。巢穴的主人 {0} 回合后回来。
+P	Bones and cold ashes. The lair's master returns in {0} round.	只剩白骨和冷灰。巢穴的主人 {0} 回合后回来。
+P	The lair boss rises from its bones.	巢穴首领从白骨堆中站了起来。
+P	A gate of humming light	一道嗡嗡作响的光之门
+P	It leads to the other portal, {0} hexes away, on the edge of the dungeon.	它通往 {0} 格外的另一个传送门，就在地牢边缘。
+P	It leads to the other portal, {0} hexes away.	它通往 {0} 格外的另一个传送门。
+P	Step through	穿过去
+P	Stay here	留在这里
+P	{0} Your {1} is worn out and gives nothing. Repair it at a Workshop.	{0} 你的{1}已经磨损殆尽，不再提供属性。到工坊修理吧。
+P	{0} Sign in from the main menu to collect and wear skins.	{0} 在主菜单登录，即可收集和穿戴皮肤。
+P	Wardrobe: change your skin	衣橱：更换皮肤
+P	Life jobs, materials and goods	生活职业、材料和货物
+P	A normal hit. Stop the timing bar in the box for a Critical.	普通攻击。让计时条停在框内即可打出会心一击。
+P	Your mind is clear.	你的头脑很清醒。
+P	freed {0}	解放了{0}
+P	Once per battle, when HP falls below 30%: ATK, DEF, INT and SPD +10% until the end of your next turn.	每场战斗一次，生命低于 30% 时：攻击、防御、智力和速度 +10%，持续到你的下个回合结束。
+P	Escape from the fight, with no Toll cost. You are Surrendered (no one can challenge you) until your next turn.	脱离战斗，不消耗理智。直到你的下个回合，你处于投降状态（没人能挑战你）。
+P	Counter Instinct	反击本能
+P	After a successful Counter, SPD +20% until the end of your next turn.	反击成功后，速度 +20%，持续到你的下个回合结束。
+P	Close-quarters fighter.	近身格斗者。
+P	Fists	拳头
+P	ATK ×1.5 until you attack or the fight ends. Stacks.	攻击 ×1.5，直到你出手攻击或战斗结束。可叠加。
+P	Battle Ready	整装待战
+P	On the map, use 1 item and 1 field spell in the same turn.	在地图上，同一回合可使用 1 件道具和 1 个场地魔法。
+P	Precise Strike	精准打击
+P	Critical hits deal +25% more damage.	会心一击的伤害再提高 25%。
+P	Encore	安可
+P	ATK and SPD +25% for 2 turns. Below half HP it heals 15% of max HP instead.	攻击和速度 +25%，持续 2 回合。生命低于一半时改为恢复 15% 最大生命。
+P	Inspiration	灵感
+P	Once per battle, when HP falls below 50%: ATK, DEF, INT and SPD +10% for 2 turns.	每场战斗一次，生命低于 50% 时：攻击、防御、智力和速度 +10%，持续 2 回合。
+P	Performer and support.	表演者与辅助。
+P	Arrow Shower	箭雨
+P	MAG ×1.5 on your next attack spell. Stacks.	下一次攻击法术的魔力 ×1.5。可叠加。
+P	Blood Frenzy	血之狂热
+P	Spend 20% of max HP: ATK +50% for the rest of the fight. Repeatable.	消耗 20% 最大生命：本场战斗剩余时间攻击 +50%。可重复使用。
+P	Rage	狂怒
+P	Reckless front line.	鲁莽的前锋。
+P	Dark Bargain	黑暗交易
+P	A dark spell at INT ×1.5 that also restores 10% of max HP.	以智力 ×1.5 施放的黑暗法术，并恢复 10% 最大生命。
+P	Soul Pact	灵魂契约
+P	15% of your spells echo with a weaker second hit.	你的法术有 15% 几率回响出一次较弱的第二击。
+P	Dark magic.	黑暗魔法。
+P	Elemental Surge	元素涌动
+P	An elemental blast at MAG ×1.75.	魔力 ×1.75 的元素爆发。
+P	Wild Magic	狂野魔法
+P	25% of your successful spells also heal 8% of max HP.	成功施放的法术有 25% 几率同时恢复 8% 最大生命。
+P	Elemental magic.	元素魔法。
+P	Adamant	坚不可摧
+P	Block Attacks, Strikes and Counters for 2–3 turns. Magic still gets through.	在 2–3 回合内挡下攻击、重击和反击。魔法仍会穿透。
+P	Guardian Aura	守护灵光
+P	Once per battle, when HP falls below 50%: damage taken −20% for 2 turns.	每场战斗一次，生命低于 50% 时：受到的伤害 −20%，持续 2 回合。
+P	Protector.	守护者。
+P	Verdant Growth	翠绿生长
+P	Heal 10% of max HP a turn for 3 turns. Above 70% HP it slows the foe instead (SPD −30% for 2 turns).	3 回合内每回合恢复 10% 最大生命。生命高于 70% 时改为让敌人减速（速度 −30%，持续 2 回合）。
+P	Nature's Bond	自然之契
+P	After gathering or chewing a herb sprig, INT or SPD +10% for 2 turns.	采集或嚼食香草后，智力或速度 +10%，持续 2 回合。
+P	Nature magic.	自然魔法。
+P	A shock that deals damage, then lowers the foe's DEF or stuns it (it loses its next turn).	一次电击，造成伤害，然后降低敌人的防御或使其眩晕（失去下一回合）。
+P	· {0}	· {0}
+P	{0} ({1}) gathers {2}.	{0}（{1}）采集到了{2}。
+P	{0} ({1}) crafts {2}.	{0}（{1}）制作了{2}。
+P	{0}'s {1} fails. Half the materials are lost.	{0}制作{1}失败，损失了一半材料。
+P	{0} reaches {1} Lv {2}.	{0}的{1}升到了 {2} 级。
+P	📜 {0} earns the {1} Guild License.	📜 {0}获得了{1}公会执照。
+P	{0} takes the {1} license quest.	{0}接取了{1}执照任务。
+P	{0} stops in the {1} and is Poisoned.	{0}停在{1}，中毒了。
+P	{0} stops in the {1} and is Burned.	{0}停在{1}，被灼伤了。
+P	{0} sinks into the Snow: the next roll is {1} shorter.	{0}陷进了雪地：下次掷骰少 {1} 格。
+P	{0} is still wading out of the Snow (−{1}).	{0}还在雪地里跋涉（−{1}）。
+P	{0} rests at a camp (+{1} HP, Toll +5).	{0}在营地休息（生命 +{1}，理智 +5）。
+P	{0} opens a Magic Loot Box.	{0}打开了一个魔法宝盒。
+P	{0} steps through a portal.	{0}穿过了传送门。
+P	{0} finds a quiet spot.	{0}找到了一处安静的地方。
+P	{0} has nowhere to go.	{0}无处可去。
+P	{0}'s {1} is worn out.	{0}的{1}磨损殆尽了。
+P	{0} pays {1} to repair their gear.	{0}花了 {1} 修理装备。
+P	sold a {0}	卖出{0}
+P	{0} finds a Locked Chest but has no Lock pick.	{0}找到了一个上锁的宝箱，但没有开锁器。
+P	The Boss Lair is empty. Its master returns in {0} rounds.	首领巢穴空无一物。它的主人 {0} 回合后回来。
+P	{0} meets a {1} in the {2}.	{0}在{2}遇到了{1}。

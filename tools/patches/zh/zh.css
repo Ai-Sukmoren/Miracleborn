@@ -1,0 +1,22 @@
+/* ==== 中文: fonts for Chinese text. Latin letters and numbers keep the pixel fonts; Chinese uses the system's own font. ==== */
+html[lang="zh-CN"] {
+  --zh: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Source Han Sans SC", "WenQuanYi Micro Hei", sans-serif;
+  --pix: "Press Start 2P", var(--zh);
+  --title: var(--pix); --deco: var(--pix);
+  --display: "Pixelify Sans", var(--zh);
+  --body: "Pixelify Sans", var(--zh);
+  --mono: "VT323", "Pixelify Sans", var(--zh);
+}
+html[lang="zh-CN"] body { -webkit-font-smoothing: antialiased; line-height: 1.5; }
+/* Chinese has no capitals and needs no letter-spacing; very small pixel-font sizes are unreadable in Chinese */
+html[lang="zh-CN"] * { letter-spacing: 0 !important; }
+html[lang="zh-CN"] .brand small, html[lang="zh-CN"] .btitle small { font-size: 10px !important; }
+html[lang="zh-CN"] .btitle b, html[lang="zh-CN"] .brand b { font-size: 14px !important; }
+html[lang="zh-CN"] .modal h3 { font-size: clamp(16px, 2.2vw, 22px) !important; }
+html[lang="zh-CN"] .hubhead h3 { font-size: clamp(16px, 2.2vw, 22px) !important; }
+html[lang="zh-CN"] .sheet h2 { font-size: 16px !important; }
+html[lang="zh-CN"] .modal .kicker, html[lang="zh-CN"] .coach .kicker { font-size: 12px !important; }
+html[lang="zh-CN"] .iconbtn .lbl { font-size: 11px !important; }
+html[lang="zh-CN"] .scene .card .big { font-size: clamp(20px, 4vw, 32px) !important; }
+html[lang="zh-CN"] .scene .card p { line-height: 1.7; }
+html[lang="zh-CN"] .log li { line-height: 1.55; }

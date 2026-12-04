@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Miracleborn — Class 1 animations</title>
+<style>body{margin:0;padding:28px;background:#141923;color:#eee;font:16px system-ui}h1{margin:0 0 12px}button,select{font:inherit;padding:8px;border-radius:8px;margin:4px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:20px}article{background:#242c3a;border-radius:12px;padding:14px}h2{text-transform:capitalize;margin:0 0 8px}canvas{width:100%;aspect-ratio:1;image-rendering:pixelated;background:repeating-conic-gradient(#303849 0% 25%,#283141 0% 50%) 50%/24px 24px}</style>
+<h1>Class 1 animations</h1><label>Action <select id="action"><option>Idle</option><option>Fight</option><option>Take damage</option><option>Death</option></select></label><button id="replay">Replay</button><button id="pause">Pause</button><p>Idle loops. Other actions play once; use Replay to repeat.</p><main></main>
+<script>
+const names=['gladiator','duelist','bowman','caster','conjurer','tinkerer'];
+const action=document.querySelector('#action');let start=performance.now(),paused=false,pauseTime=0;
+const sprites=names.map(name=>{const card=document.createElement('article');const title=document.createElement('h2');title.textContent=name;const canvas=document.createElement('canvas');canvas.width=384;canvas.height=384;card.append(title,canvas);document.querySelector('main').append(card);const img=new Image();img.src=name+'.png';return{img,canvas,ctx:canvas.getContext('2d')};});
+function replay(){start=performance.now();paused=false;document.querySelector('#pause').textContent='Pause'}
+action.onchange=replay;document.querySelector('#replay').onclick=replay;
+document.querySelector('#pause').onclick=e=>{if(paused){start+=performance.now()-pauseTime;paused=false}else{pauseTime=performance.now();paused=true}e.target.textContent=paused?'Play':'Pause'};
+function draw(now){const row=action.selectedIndex;const elapsed=(paused?pauseTime:now)-start;const step=Math.floor(elapsed/(row===0?220:160));const frame=row===0?step%4:Math.min(step,3);for(const{img,canvas,ctx}of sprites){ctx.clearRect(0,0,384,384);ctx.imageSmoothingEnabled=false;if(img.complete&&img.naturalWidth){const w=img.naturalWidth/4,h=img.naturalHeight/4;const scale=Math.min(384/w,384/h);ctx.drawImage(img,frame*w,row*h,w,h,(384-w*scale)/2,(384-h*scale)/2,w*scale,h*scale)}}requestAnimationFrame(draw)}requestAnimationFrame(draw);
+</script></html>

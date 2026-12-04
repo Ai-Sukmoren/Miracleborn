@@ -1,0 +1,142 @@
+<style id="mb-retro">
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;500;600;700&family=VT323&display=swap");
+/* ==== Retro 8-bit layer: pixel fonts, square corners, chunky borders, hard drop shadows, flat colours, CRT scanlines ==== */
+:root {
+  --pix: "Press Start 2P", "Pixelify Sans", "IBM Plex Sans Thai", monospace;
+  --title: var(--pix); --deco: var(--pix);
+  --display: "Pixelify Sans", "IBM Plex Sans Thai", monospace;
+  --body: "Pixelify Sans", "IBM Plex Sans Thai", monospace;
+  --mono: "VT323", "Pixelify Sans", monospace;
+  --px-ink: #05060c; --px-gold: #f8c840; --px-gold-dk: #a86a10; --px-navy: #142050; --px-navy-2: #0c143a; --px-green: #38b848; --px-red: #d83828;
+  --px-shadow: 4px 4px 0 var(--px-ink);
+}
+body { font-family: var(--body) !important; font-size: 16px; -webkit-font-smoothing: none; }
+img, .charimg, .herospr, .hublogo, .logo img, .splash .art img { image-rendering: pixelated; }
+/* CRT scanlines over everything (very light) */
+body::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; background: repeating-linear-gradient(180deg, rgba(0,0,0,.14) 0 1px, transparent 1px 3px); }
+/* square, chunky pixel boxes */
+.top, .sheet, .rival, .chip, .iconbtn, .boardwrap, .modal, .log li, .cta, .modal .choices button, .acts button, .tbar, .rnd, .hbar, .herostage, .avpick button,
+.modal.hubmodal details, .modal .kicker, input, select, .bcontinue, .odds .oddwin, #board3d, .boardhint, .dtray, .die .f, .toast, .banner, .accbar, .gachabtn, .progrow button {
+  border-radius: 0 !important; }
+.top, .sheet, .rival, .boardwrap, .modal { border: 4px solid var(--px-gold) !important; box-shadow: 0 0 0 4px var(--px-ink), 8px 8px 0 4px rgba(0,0,0,.65) !important; }
+.top, .sheet, .rival { background: var(--px-navy-2) !important; }
+.modal, .modal.lightsheet { background: var(--px-navy-2) !important; background-image: none !important; }
+.sheet::before, .sheet::after { display: none !important; }
+.chip { background: var(--px-navy) !important; border: 2px solid var(--px-gold) !important; box-shadow: 2px 2px 0 var(--px-ink) !important; }
+.iconbtn { background: var(--px-navy) !important; border: 3px solid var(--px-gold) !important; box-shadow: var(--px-shadow) !important; transition: none !important; }
+.iconbtn:hover { transform: translate(-1px, -1px) !important; box-shadow: 5px 5px 0 var(--px-ink) !important; background: #1c2c6c !important; }
+.iconbtn:active { transform: translate(3px, 3px) !important; box-shadow: 1px 1px 0 var(--px-ink) !important; }
+.log li { background: var(--px-navy) !important; border: 2px solid #2a3a80 !important; }
+.log li.story { border-left: 6px solid var(--px-gold) !important; }
+/* titles in the 8-bit font: solid gold with a hard pixel shadow (no soft gradients) */
+.btitle b, .brand b, .modal h3, .modal.lightsheet h3, .sheet h2, .hubhead h3, .hb b, .stage2 .vs, .rnd b, .herostage .hname b, .cutin .band b, .victory b, .levelup b, .scene .card .big {
+  font-family: var(--pix) !important; font-weight: 400 !important; font-style: normal !important; letter-spacing: .02em !important;
+  background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; -webkit-text-fill-color: currentColor !important;
+  color: var(--px-gold) !important; text-shadow: 2px 2px 0 var(--px-ink), 3px 3px 0 var(--px-gold-dk) !important; filter: none !important; animation: none !important; line-height: 1.35 !important; text-transform: uppercase; }
+.btitle b, .brand b { font-size: 12px !important; }
+.brand small, .btitle small { font-family: var(--pix) !important; font-size: 7px !important; letter-spacing: .12em !important; }
+.modal h3 { font-size: clamp(13px, 1.9vw, 18px) !important; }
+.hubhead h3 { font-size: clamp(13px, 2vw, 20px) !important; }
+.sheet h2 { font-size: 14px !important; }
+.herostage .hname b { font-size: 13px !important; }
+.hb b { font-size: clamp(10px, 1.5vw, 15px) !important; color: #fff !important; text-shadow: 2px 2px 0 var(--px-ink) !important; }
+.rnd b { font-size: 18px !important; color: #fff !important; }
+.rnd small, .sectionlabel, .modal .kicker, .stage2 .bkick, .modal.lightsheet summary, .splash p, .cta, .modal .choices button.primary, .battleveil .acts .bcontinue {
+  font-family: var(--pix) !important; font-weight: 400 !important; letter-spacing: .06em !important; }
+.rnd small { font-size: 6px !important; }
+.sectionlabel { font-size: 9px !important; color: var(--px-gold) !important; background: none !important; -webkit-text-fill-color: currentColor !important; text-shadow: 2px 2px 0 var(--px-ink); }
+.modal .kicker, .modal.lightsheet p.kicker { font-size: 8px !important; padding: 5px 8px !important; background: var(--px-gold) !important; color: var(--px-ink) !important; border: 0 !important; box-shadow: 3px 3px 0 var(--px-ink) !important; }
+.modal.lightsheet summary { font-size: 10px !important; color: var(--px-gold) !important; }
+.stage2 .vs { font-size: clamp(24px, 4.5vw, 44px) !important; color: #fff !important; text-shadow: 3px 3px 0 var(--px-red), 6px 6px 0 var(--px-ink) !important; }
+.stage2 .bkick { font-size: 8px !important; }
+.stage2 .bgname { font-family: var(--pix) !important; font-size: clamp(36px, 8vw, 110px) !important; }
+.cutin .band b { font-size: clamp(16px, 3.6vw, 34px) !important; color: #fff !important; text-shadow: 3px 3px 0 var(--px-ink) !important; }
+/* buttons: flat fills, thick borders, press-down pixel shadow */
+.cta, .modal .choices button.primary { background: var(--px-green) !important; background-image: none !important; color: #fff !important; border: 4px solid var(--px-ink) !important;
+  box-shadow: inset -4px -4px 0 #1f7a2a, inset 4px 4px 0 #78e070, var(--px-shadow) !important; text-shadow: 2px 2px 0 #1a4a1a !important; font-size: 14px !important; filter: none !important; transition: none !important; }
+.cta::before, .modal .choices button.primary::before { display: none !important; }
+.cta:hover:not(:disabled), .modal .choices button.primary:hover:not(:disabled) { background: #48d058 !important; }
+.cta:active:not(:disabled), .modal .choices button.primary:active:not(:disabled) { transform: translate(4px, 4px); box-shadow: inset -4px -4px 0 #1f7a2a, inset 4px 4px 0 #78e070 !important; }
+.modal .choices button.primary small { font-family: var(--body) !important; text-shadow: none !important; }
+.modal .choices button:not(.primary), .modal.lightsheet .choices button:not(.primary) { background: var(--px-navy) !important; border: 3px solid #4a5ab0 !important; box-shadow: inset -3px -3px 0 #0a1030, var(--px-shadow) !important; transition: none !important; }
+.modal .choices button:not(.primary):hover:not(:disabled) { border-color: var(--px-gold) !important; transform: none !important; background: #1c2c6c !important; }
+.modal .choices button:not(.primary):active:not(:disabled) { transform: translate(4px, 4px) !important; box-shadow: inset -3px -3px 0 #0a1030 !important; }
+/* inputs */
+.modal.lightsheet input:not([type="checkbox"]), .modal.lightsheet select { background: #000 !important; border: 3px solid #4a5ab0 !important; box-shadow: inset 3px 3px 0 #000 !important; font-family: var(--pix) !important; font-size: 11px !important; color: #fff !important; }
+.modal.lightsheet input:focus, .modal.lightsheet select:focus { border-color: var(--px-gold) !important; }
+.modal.hubmodal details { background: #0a1030 !important; border: 3px solid #2a3a80 !important; }
+.modal.hubmodal details[open] { border-color: var(--px-gold) !important; }
+.hubhead { border-bottom: 4px dashed var(--px-gold) !important; } .hubhead::after { display: none; }
+.modal.lightsheet .avpick button { background: var(--px-navy) !important; border: 3px solid #2a3a80 !important; box-shadow: 3px 3px 0 var(--px-ink) !important; transform: none !important; }
+.modal.lightsheet .avpick button:hover { border-color: var(--px-gold) !important; }
+.modal.lightsheet .avpick button[aria-pressed="true"] { background: #2a3a80 !important; border-color: var(--px-gold) !important; outline: 0 !important; box-shadow: 0 0 0 3px var(--px-ink), 6px 6px 0 var(--px-ink) !important; }
+.herostage { border: 4px solid var(--px-gold) !important; box-shadow: 0 0 0 4px var(--px-ink) !important; background:
+  linear-gradient(180deg, transparent 72%, #2a6a2a 72% 76%, #1c4a1c 76%),
+  linear-gradient(#fff, #fff) 84% 18% / 8px 8px no-repeat, linear-gradient(#fff, #fff) 12% 22% / 3px 3px no-repeat, linear-gradient(#fff, #fff) 30% 12% / 3px 3px no-repeat, linear-gradient(#fff, #fff) 70% 30% / 3px 3px no-repeat, linear-gradient(#fff, #fff) 55% 10% / 3px 3px no-repeat,
+  linear-gradient(180deg, #0c143a 0 25%, #142050 25% 50%, #1c2c6c 50% 72%) !important; }
+/* board + header */
+#board3d::before { box-shadow: inset 0 0 0 2px var(--px-ink) !important; }
+/* battles */
+.hbar { height: 20px !important; transform: none !important; background: #000 !important; border: 3px solid #fff !important; box-shadow: 0 0 0 3px var(--px-ink), 4px 4px 0 3px rgba(0,0,0,.6) !important; }
+.hbar::after { inset: 0 0 60% 0 !important; background: rgba(255,255,255,.3) !important; }
+.hbar .fill { background: var(--px-green) !important; box-shadow: inset 0 -4px 0 #1f7a2a !important; transition: width .35s steps(8) !important; }
+.hbar .fill::after { background: repeating-linear-gradient(90deg, transparent 0 6px, rgba(0,0,0,.35) 6px 8px) !important; }
+.hbar .fill.low { background: var(--px-red) !important; box-shadow: inset 0 -4px 0 #801810 !important; }
+.hbar .lag { background: #fff !important; transition: width .9s .35s steps(10) !important; }
+.rnd { background: #000 !important; border: 3px solid #fff !important; box-shadow: 0 0 0 3px var(--px-ink), 4px 4px 0 3px rgba(0,0,0,.6) !important; }
+.hb small, .bcap .prev, .battleveil .odds { font-family: var(--mono) !important; font-size: 18px !important; }
+.bcap .now { font-family: var(--display) !important; font-size: clamp(16px, 2.1vw, 21px) !important; text-shadow: 2px 2px 0 #000 !important; }
+.battleveil .odds .oddwin { border: 2px solid var(--px-gold) !important; background: #000 !important; box-shadow: 2px 2px 0 var(--px-ink); }
+.battleveil .acts button { background: var(--px-navy) !important; border: 3px solid #fff !important; box-shadow: inset -3px -3px 0 #0a1030, var(--px-shadow) !important; backdrop-filter: none !important; transition: none !important; font-size: 16px; }
+.battleveil .acts button:hover:not(:disabled) { border-color: var(--px-gold) !important; background: #1c2c6c !important; box-shadow: inset -3px -3px 0 #0a1030, var(--px-shadow) !important; transform: none !important; }
+.battleveil .acts button:active:not(:disabled) { transform: translate(4px, 4px) !important; box-shadow: inset -3px -3px 0 #0a1030 !important; }
+.battleveil .acts button::before { content: "▶"; position: absolute; left: 6px; top: 13px; font-size: 10px; color: var(--px-gold); opacity: 0; }
+.battleveil .acts button:hover:not(:disabled)::before { opacity: 1; animation: pxblink .5s steps(1) infinite; }
+@keyframes pxblink { 50% { opacity: 0; } }
+.battleveil .acts button[data-a="attack"] { background: var(--px-red) !important; border-color: #fff !important; box-shadow: inset -3px -3px 0 #801810, inset 3px 3px 0 #ff7860, var(--px-shadow) !important; }
+.battleveil .acts .bcontinue { background: var(--px-gold) !important; color: var(--px-ink) !important; border: 4px solid var(--px-ink) !important; box-shadow: inset -4px -4px 0 var(--px-gold-dk), var(--px-shadow) !important; text-shadow: none !important; font-size: 14px !important; }
+.battleveil .tbar { background: #000 !important; border: 3px solid #fff !important; box-shadow: 0 0 0 3px var(--px-ink), var(--px-shadow) !important; }
+.battleveil .tbar p { font-family: var(--pix) !important; font-size: 9px !important; line-height: 1.6; }
+.battleveil .lb.top, .battleveil .lb.bot { box-shadow: none !important; }
+.battleveil .lb.top { border-bottom: 4px solid var(--px-gold); } .battleveil .lb.bot { border-top: 4px solid var(--px-gold); }
+/* title screen */
+.splash p { font-size: 13px !important; letter-spacing: .2em !important; color: #fff !important; text-shadow: 3px 3px 0 var(--px-ink) !important; animation: pxblink 1s steps(1) infinite !important; }
+.splash p::before, .splash p::after { content: "▶" !important; width: auto !important; height: auto !important; background: none !important; color: var(--px-gold); font-size: 12px; }
+.splash p::after { content: "◀" !important; }
+.splash::before { background: repeating-conic-gradient(from 0deg, rgba(248, 200, 64, .09) 0deg 7.5deg, transparent 7.5deg 15deg) !important; animation-timing-function: steps(120) !important; }
+.mbember { border-radius: 0 !important; background: #ffd040 !important; box-shadow: 0 0 0 1px #c06010 !important; }
+@media (prefers-reduced-motion: reduce) { .splash p, .battleveil .acts button::before { animation: none !important; } }
+</style>
+<style id="mb-retro-fix">
+body.inbattle .top { visibility: hidden !important; }
+.chip { font-size: 13px !important; padding-inline: 8px !important; }
+@media (max-width: 1600px) { .btitle b, .brand b { font-size: 10px !important; } .chip { font-size: 12px !important; padding-inline: 6px !important; } }
+</style>
+<style id="mb-turn-text">
+/* "Your turn": just text, no boxes — big pixel letters with a hard outline so they read over the map */
+.banner.turnmsg { background: none !important; border: 0 !important; box-shadow: none !important; clip-path: none !important; padding: 0 !important;
+  font: 400 clamp(22px, 4.2vw, 44px)/1.2 var(--pix) !important; font-style: normal !important; white-space: nowrap; color: #fff !important; text-transform: uppercase;
+  text-shadow: 3px 0 0 #000, -3px 0 0 #000, 0 3px 0 #000, 0 -3px 0 #000, 3px 3px 0 #000, -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000, 6px 6px 0 var(--tc, #f8c840) !important; }
+.toast.turnmsg { top: calc(16% + clamp(44px, 6.5vw, 74px)) !important; text-align: center; background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; color: #fff;
+  font: 400 15px/1.4 var(--body); text-shadow: 2px 0 0 #000, -2px 0 0 #000, 0 2px 0 #000, 0 -2px 0 #000, 2px 2px 0 #000; }
+.toast.turnmsg b { font-family: var(--pix); font-weight: 400; font-size: 12px; color: var(--px-gold); }
+.turncap { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; gap: 0 !important; backdrop-filter: none !important;
+  font: 400 15px/1.3 var(--body) !important; color: #fff !important; text-shadow: 2px 0 0 #000, -2px 0 0 #000, 0 2px 0 #000, 0 -2px 0 #000, 2px 2px 0 #000, -2px -2px 0 #000, 3px 3px 0 #000 !important; }
+.turncap i { display: none !important; }
+.turncap b { font-family: var(--pix); font-weight: 400; font-size: 12px; color: var(--tc, var(--px-gold)); margin-right: 6px; }
+.turncap.mine b { font-size: 15px; color: var(--px-gold); }
+</style>
+<style id="mb-phone-bar">
+/* phones: the header buttons become a bar fixed at the bottom of the screen, big enough for a thumb */
+@media (max-width: 700px) {
+  .top .tools { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: grid !important; grid-template-columns: repeat(6, 1fr); gap: 4px !important;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); background: #0c143a; border-top: 4px solid #f8c840; box-shadow: 0 -4px 0 #05060c, 0 -10px 24px rgba(0,0,0,.6); }
+  .top .tools .iconbtn { height: 50px !important; min-width: 0 !important; width: 100%; padding: 2px 0 !important; display: grid; place-items: center; align-content: center; gap: 1px; box-shadow: 3px 3px 0 #05060c !important; }
+  .top .tools .iconbtn .ic { font-size: 19px !important; line-height: 1; }
+  .top .tools .iconbtn .lbl { display: block !important; font-size: 9px; line-height: 1.1; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: clip; }
+  #helpBtn { display: grid !important; } #notesBtn, #fastBtn { display: none !important; }
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important; }
+  .layout > .actions { bottom: calc(66px + env(safe-area-inset-bottom, 0px)) !important; }
+  body.inbattle .top .tools { display: none !important; }
+}
+</style>

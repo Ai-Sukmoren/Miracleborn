@@ -1,0 +1,43 @@
+T0	Miracleborn · Chapter 1 · Caldoria
+T1	Fast
+T2	Help
+T3	Notes
+T4	New game
+T5	Drag to move · pinch to zoom · twist to turn
+T6	Rivals
+T7	Chronicle
+T8	TOLL
+T9	BASE
+T10	JOB
+T11	ATK
+T12	DEF
+T13	INT
+T14	SPD
+T15	WEAPON
+T16	ARMOR
+T17	ACCESSORY
+T18	Knight
+T19	Torchbearer
+T20	Ranger
+T21	Brawler
+T22	Witch
+T23	Sage
+T24	Dwarf
+T25	Elder
+T26	Bargain
+T27	Choose your move. Your foe chooses at the same time.
+T28	Halve the damage you take.
+T29	Turn an attack back. Fails against skills.
+T30	Heal 20% of max HP. Recharges in 4 rounds. No Toll cost.
+T31	PENDING
+T32	JACKPOT
+T33	Pull to refresh
+T34	Release to refresh
+T35	Refreshing…
+T36	Roll and move 
+T37	When the rounds run out, the richest dreamer takes the Crown. Quick games last 15 rounds, full games 45.
+T38	Landlord
+T39	Monster Hunter
+T40	Giant Slayer
+T41	Lucky Hand
+T42	Hard Knocks

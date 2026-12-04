@@ -1,0 +1,15 @@
+Kingdom of the Never Ending Toll: 30 s promo
+
+Game art (hero, rivals, goblin, logo badge): from the game "Kingdom of the Never Ending Toll" (Miracleborn),
+owned by its maker and used with their permission; downscaled and re-coloured for this film by art/quantise.py.
+
+Palette: ENDESGA-32 by ENDESGA (free to use, https://lospec.com/palette-list/endesga-32).
+Pixel font: drawn for this film (original glyphs in index.html).
+Music: original chiptune score, synthesised in code (mix.py). No samples.
+Sound effects: synthesised in code (mix.py). No recordings.
+Rendering tools: Lemo-Opuscar core tools (github.com/lemomo-ai/lemo-opuscar), headless Chromium, ffmpeg.
+
+--- Gameplay cut (toll-promo.mp4) ---
+Footage: recorded from the game itself ("Kingdom of the Never Ending Toll"), owned by its maker, by capture/shoot.mjs.
+Caption font: Press Start 2P by CodeMan38, SIL Open Font License 1.1 (edit/fonts/OFL.txt).
+Music and sound effects: the same original synthesised score and foley as the pixel film (mix.py).

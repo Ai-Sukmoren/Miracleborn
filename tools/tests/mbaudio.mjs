@@ -1,0 +1,13 @@
+import { createRequire } from 'module'; const require = createRequire(process.env.HOME + '/lemo-opuscar/package.json');
+import http from 'node:http'; import fs from 'node:fs';
+const out = process.argv[2]; const html = fs.readFileSync(out + '/miracleborn/miracleborn.html', 'utf8');
+const page = `<!doctype html><html><head><meta charset="utf-8"></head><body>${html}</body></html>`;
+const srv = http.createServer((q, r) => { if (q.url.endsWith('.webp')) { r.writeHead(200, { 'content-type': 'image/webp' }); return r.end(fs.readFileSync(out + '/miracleborn' + q.url)); } r.writeHead(200, { 'content-type': 'text/html' }); r.end(page); }).listen(0);
+const pw = require('playwright-core'); const b = await pw.chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+const errs = []; const c = await b.newContext({ viewport: { width: 1200, height: 800 } }); const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+await p.goto('http://127.0.0.1:' + srv.address().port); await p.waitForTimeout(400); await p.click('.splash');
+await p.waitForTimeout(3000);
+await p.evaluate(() => Music.play('battle')); await p.waitForTimeout(3000);
+await p.evaluate(() => Music.play('map')); await p.waitForTimeout(1500);
+console.log('music on:', await p.evaluate(() => Music.on), 'errors', errs);
+await b.close(); srv.close();

@@ -1,0 +1,12 @@
+import { createRequire } from 'module'; const require = createRequire(process.env.HOME + '/lemo-opuscar/package.json');
+import http from 'node:http'; import fs from 'node:fs';
+const out = process.argv[2]; const html = fs.readFileSync(out + '/miracleborn/miracleborn.html', 'utf8');
+const page = `<!doctype html><html><head><meta charset="utf-8"></head><body>${html}</body></html>`;
+const srv = http.createServer((q, r) => { if (q.url.endsWith('.webp')) { r.writeHead(200, { 'content-type': 'image/webp' }); return r.end(fs.readFileSync(out + '/miracleborn' + q.url)); } r.writeHead(200, { 'content-type': 'text/html' }); r.end(page); }).listen(0);
+const pw = require('playwright-core'); const b = await pw.chromium.launch();
+const c = await b.newContext({ viewport: { width: 1200, height: 800 } }); const p = await c.newPage();
+await p.goto('http://127.0.0.1:' + srv.address().port); await p.waitForTimeout(400); await p.click('.splash'); await p.check('#sk'); await p.click('#go'); await p.waitForSelector('#rollBtn'); await p.waitForTimeout(4500);
+await p.evaluate(() => { window.__rm = []; new MutationObserver((ms) => ms.forEach((m) => m.removedNodes.forEach((n) => n.className === 'landcap' && window.__rm.push(performance.now() + ' ' + new Error().stack)))).observe(document.body, { childList: true }); window.__t0 = performance.now(); const S = window.__mb.S; const me = S.players[0]; me.node = S.nodes.find((n) => n.type === 'chaos').id; drawBoard(); try { landCaption(me); window.__n = document.querySelectorAll('.landcap').length; window.__src = landCaption.toString().length; } catch (e) { window.__e = e.message; } });
+await p.screenshot({ path: out + '/cap.png' });
+const info = await p.evaluate(() => { const e = document.querySelector('.landcap'); if (!e) return null; const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height, getComputedStyle(e).opacity]; });
+console.log(info, await p.evaluate(() => [window.__e, window.__t0, window.__rm, window.__n, window.__src, document.querySelectorAll('.landcap').length])); await b.close(); srv.close();

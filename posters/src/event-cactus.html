@@ -1,0 +1,46 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Event: the Cactus King</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=IBM+Plex+Sans+Thai:wght@600;700&display=swap">
+<style>
+@font-face { font-family: PS2P; src: url(PressStart2P-Regular.ttf); }
+:root { --ink: #05060c; --gold: #f8c840; --green: #63c74d; --lime: #b6ff5a; --white: #fff4dc; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1350px; overflow: hidden; }
+body { position: relative; color: var(--white); font: 500 24px/1.4 "Pixelify Sans", "IBM Plex Sans Thai", monospace;
+  background:
+    repeating-conic-gradient(from 0deg at 50% 52%, rgba(182, 255, 90, .09) 0deg 7.5deg, transparent 7.5deg 15deg),
+    radial-gradient(60% 45% at 50% 52%, #3a6a2a 0%, #183a1c 45%, #0a1a10 75%, #060c08 100%); }
+/* desert floor */
+body::before { content: ""; position: absolute; left: 0; right: 0; top: 860px; height: 260px;
+  background: linear-gradient(180deg, #e4a672 0 6px, #d77643 6px 12px, #b86f50 12px 60%, #733e39 100%); clip-path: polygon(0 18%, 18% 8%, 40% 16%, 62% 4%, 84% 14%, 100% 6%, 100% 100%, 0 100%); }
+body::after { content: ""; position: absolute; inset: 0; z-index: 9; pointer-events: none; background: repeating-linear-gradient(180deg, rgba(0,0,0,.12) 0 2px, transparent 2px 4px); }
+.frame { position: absolute; inset: 18px; z-index: 10; border: 6px solid var(--lime); box-shadow: 0 0 0 6px var(--ink), inset 0 0 0 4px var(--ink); }
+.px { font-family: PS2P, monospace; text-transform: uppercase; }
+.out { text-shadow: 3px 0 0 var(--ink), -3px 0 0 var(--ink), 0 3px 0 var(--ink), 0 -3px 0 var(--ink), 3px 3px 0 var(--ink), -3px -3px 0 var(--ink), 3px -3px 0 var(--ink), -3px 3px 0 var(--ink), 7px 7px 0 var(--ink); }
+.z { position: absolute; z-index: 2; }
+.kick { top: 62px; left: 0; right: 0; text-align: center; }
+.kick span { display: inline-block; padding: 10px 16px; background: var(--lime); color: var(--ink); font-size: 20px; box-shadow: 0 0 0 4px var(--ink), 5px 5px 0 4px rgba(0,0,0,.5); }
+h1 { top: 130px; left: 0; right: 0; text-align: center; font-size: 62px; line-height: 1.2; color: var(--lime); }
+h1 small { display: block; font-size: 28px; color: var(--gold); margin-top: 14px; }
+.boss { top: 380px; left: 50%; translate: -50% 0; width: 560px; image-rendering: pixelated; filter: drop-shadow(0 0 40px rgba(182, 255, 90, .55)) drop-shadow(0 18px 0 rgba(0,0,0,.45)); }
+.where { top: 1006px; left: 0; right: 0; text-align: center; }
+.where p { font-size: 30px; color: #fff; text-shadow: 3px 3px 0 var(--ink); }
+.where b { color: var(--gold); }
+.reward { top: 1076px; left: 90px; right: 90px; display: grid; grid-template-columns: 112px 1fr; gap: 20px; align-items: center; padding: 16px 20px; background: rgba(5, 6, 12, .82); border: 5px solid var(--gold); box-shadow: 0 0 0 5px var(--ink); }
+.reward img { width: 112px; height: 112px; object-fit: contain; image-rendering: auto; }
+.reward b { display: block; font: 400 18px/1.6 PS2P; color: var(--gold); }
+.reward span { font-size: 23px; }
+.collab { top: 1228px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 16px; font: 400 14px PS2P; color: #cfe8c0; }
+.collab img { height: 70px; }
+.collab .logo { height: 64px; }
+.thai { position: absolute; top: 308px; left: 0; right: 0; text-align: center; z-index: 2; font: 700 26px "IBM Plex Sans Thai"; color: #fff; text-shadow: 3px 3px 0 var(--ink); }
+</style></head><body>
+<div class="frame"></div>
+<p class="z kick"><span class="px">Special event</span></p>
+<h1 class="z px out">The Cactus<br>King<small>has woken!</small></h1>
+<p class="thai">อีเวนต์พิเศษ · ราชากระบองเพชรตื่นแล้ว!</p>
+<img class="z boss" src="cactus-charge.png" alt="">
+<div class="z where"><p>Find him at <b>Sunscorch Oasis</b> and beat him</p></div>
+<div class="z reward"><img src="plantstism-logo.png" alt=""><div><b>Reward: Cactus skin</b><span>Unlock the Plantstism Cactus skin for <b>all six heroes</b>. Event only: never in packs!</span></div></div>
+<div class="z collab"><img class="logo" src="logo-badge.webp" alt=""><span>× in collaboration with Plantstism</span></div>
+</body></html>

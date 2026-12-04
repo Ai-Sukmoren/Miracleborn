@@ -1,0 +1,14 @@
+import { createRequire } from 'module'; const require = createRequire(process.env.HOME + '/lemo-opuscar/package.json');
+import http from 'node:http'; import fs from 'node:fs';
+const out = process.argv[2]; const html = fs.readFileSync(out + '/miracleborn/miracleborn.html', 'utf8');
+const page = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>${html}</body></html>`;
+const srv = http.createServer((q, r) => { if (q.url.endsWith('.webp')) { r.writeHead(200, { 'content-type': 'image/webp' }); return r.end(fs.readFileSync(out + '/miracleborn' + q.url)); } r.writeHead(200, { 'content-type': 'text/html' }); r.end(page); }).listen(0);
+const pw = require('playwright-core'); const b = await pw.chromium.launch();
+const c = await b.newContext({ viewport: { width: 1200, height: 800 } }); const p = await c.newPage();
+await p.goto('http://127.0.0.1:' + srv.address().port); await p.waitForTimeout(400); await p.click('.splash'); await p.check('#sk'); await p.click('#go'); await p.waitForSelector('#rollBtn'); await p.waitForTimeout(2500);
+await p.evaluate(() => { window.__ev = []; const cv = document.querySelector('#board3d canvas'); ['pointerdown', 'pointermove', 'pointerup'].forEach((t) => window.addEventListener(t, (e) => window.__ev.push(t + ':' + (e.target === cv ? 'canvas' : e.target.className || e.target.tagName)), true)); });
+const box = await p.evaluate(() => { const r = document.querySelector('#board3d canvas').getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; });
+console.log('canvas', box, 'elem at 500,400:', await p.evaluate(() => { const e = document.elementFromPoint(500, 400); return e.tagName + '.' + e.className + '#' + e.id; }));
+await p.mouse.move(500, 400); await p.mouse.down(); for (let i = 1; i <= 5; i++) await p.mouse.move(500 + i * 30, 400 + i * 16); await p.mouse.up();
+console.log((await p.evaluate(() => window.__ev)).slice(0, 8));
+await b.close(); srv.close();

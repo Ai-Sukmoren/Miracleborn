@@ -1,0 +1,1 @@
+{"name":"miracleborn-server","private":true,"version":"1.0.0","description":"Game, lobby, accounts and the AI NPC for Kingdom of the Never Ending Toll","main":"server.js","dependencies":{"@langchain/core":"^1.3.5","@langchain/ollama":"^1.3.0","jpeg-js":"^0.4.4","jsqr":"^1.4.0"}}

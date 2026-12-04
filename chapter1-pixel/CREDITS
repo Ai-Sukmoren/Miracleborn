@@ -1,0 +1,7 @@
+Chapter 1: pixel film (chapter1.mp4)
+
+Story: the user's own account.
+Picture: drawn in code (index.html); the ENDESGA-32 palette by ENDESGA (free to use).
+Subtitle font: Kanit by Cadson Demak, SIL Open Font License 1.1 (fonts/OFL.txt).
+Music and sound effects: original, synthesised in code (mix.py). No samples or recordings.
+Rendering tools: Lemo-Opuscar core tools (github.com/lemomo-ai/lemo-opuscar), headless Chromium, ffmpeg.

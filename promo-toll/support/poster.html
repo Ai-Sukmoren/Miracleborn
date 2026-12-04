@@ -1,0 +1,100 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Support the Kingdom</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=IBM+Plex+Sans+Thai:wght@600;700&display=swap">
+<style>
+@font-face { font-family: PS2P; src: url(PressStart2P-Regular.ttf); }
+:root { --ink: #05060c; --gold: #f8c840; --gold-dk: #a86a10; --navy: #0c143a; --navy2: #142050; --white: #fff4dc; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1350px; overflow: hidden; }
+body { background: var(--navy); color: var(--white); font: 500 22px/1.35 "Pixelify Sans", "IBM Plex Sans Thai", monospace; position: relative;
+  background:
+    repeating-conic-gradient(from 0deg at 50% 16%, rgba(248, 200, 64, .07) 0deg 7.5deg, transparent 7.5deg 15deg),
+    radial-gradient(70% 45% at 50% 14%, #24357a 0%, #0c143a 60%, #060a1e 100%); }
+body::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: repeating-linear-gradient(180deg, rgba(0,0,0,.12) 0 2px, transparent 2px 4px); }
+.stars i { position: absolute; width: 4px; height: 4px; background: #fff; }
+.frame { position: absolute; inset: 18px; border: 6px solid var(--gold); box-shadow: 0 0 0 6px var(--ink), inset 0 0 0 4px var(--ink); pointer-events: none; }
+.px { font-family: PS2P, monospace; text-transform: uppercase; }
+.out { text-shadow: 3px 0 0 var(--ink), -3px 0 0 var(--ink), 0 3px 0 var(--ink), 0 -3px 0 var(--ink), 3px 3px 0 var(--ink), -3px -3px 0 var(--ink), 3px -3px 0 var(--ink), -3px 3px 0 var(--ink), 6px 6px 0 var(--ink); }
+
+header { position: absolute; top: 46px; left: 0; right: 0; text-align: center; }
+header img { width: 150px; image-rendering: auto; filter: drop-shadow(0 0 24px rgba(248, 200, 64, .55)) drop-shadow(0 10px 0 rgba(0,0,0,.5)); }
+h1 { margin-top: 8px; font-size: 40px; line-height: 1.25; color: var(--gold); }
+.sub { margin-top: 12px; font-size: 25px; color: #c9d6ff; }
+.sub .th { font-family: "IBM Plex Sans Thai", sans-serif; font-weight: 700; }
+
+.cols { position: absolute; top: 368px; left: 54px; right: 54px; display: grid; grid-template-columns: 560px 1fr; gap: 30px; }
+.tiers { display: grid; gap: 14px; align-content: start; }
+.tier { display: grid; grid-template-columns: 70px 1fr auto; align-items: center; gap: 14px; padding: 10px 16px; background: var(--navy2);
+  border: 4px solid var(--c); box-shadow: 0 0 0 4px var(--ink), 6px 6px 0 4px rgba(0,0,0,.55); }
+.badge { width: 70px; height: 70px; position: relative; display: grid; place-items: center; }
+.badge::before { content: ""; position: absolute; inset: 0; background: var(--c); clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+  box-shadow: inset 0 0 0 6px rgba(0,0,0,.25); }
+.badge::after { content: ""; position: absolute; inset: 8px; background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0) 45%, rgba(0,0,0,.25)); clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
+.badge b { position: relative; z-index: 1; font: 400 26px PS2P; color: var(--ink); text-shadow: 2px 2px 0 rgba(255,255,255,.4); }
+.tname { font: 400 18px/1.5 PS2P; color: var(--c); text-shadow: 2px 2px 0 var(--ink); }
+.tgets { font-size: 21px; color: #dfe6ff; }
+.tgets em { font-style: normal; color: var(--gold); font: 400 15px PS2P; }
+.price { text-align: right; font: 400 26px PS2P; color: #fff; text-shadow: 3px 3px 0 var(--ink); white-space: nowrap; }
+.price small { display: block; margin-top: 6px; font: 700 17px "Pixelify Sans"; color: #9fb0e8; text-shadow: none; }
+
+.pay { display: grid; justify-items: center; align-content: start; gap: 14px; }
+.pay .scan { font-size: 22px; color: var(--gold); text-align: center; line-height: 1.5; }
+.card { position: relative; z-index: 3; width: 360px; padding: 8px; background: #fff; border: 6px solid var(--gold); box-shadow: 0 0 0 6px var(--ink), 10px 10px 0 6px rgba(0,0,0,.55); }
+.card img { display: block; width: 100%; }
+.pay .note { font-size: 19px; text-align: center; color: #c9d6ff; max-width: 400px; }
+.pay .note b { color: #fff; }
+
+.fair { position: absolute; left: 54px; right: 54px; top: 1052px; padding: 18px 22px; background: rgba(5, 6, 12, .72); border: 4px solid #63c74d; box-shadow: 0 0 0 4px var(--ink); }
+.fair h2 { font: 400 17px PS2P; color: #8cf07a; margin-bottom: 10px; text-shadow: 2px 2px 0 var(--ink); }
+.fair ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 26px; font-size: 20px; }
+.fair li::before { content: "▶ "; color: #8cf07a; font-size: 14px; }
+
+.heroes { position: absolute; left: 0; right: 0; bottom: 36px; display: flex; justify-content: center; align-items: flex-end; gap: 6px; }
+.heroes img { height: 86px; image-rendering: pixelated; filter: drop-shadow(0 6px 0 rgba(0,0,0,.45)); }
+.heroes .cta { font-size: 17px; color: #fff; margin: 0 18px 30px; line-height: 1.7; text-align: center; }
+</style></head><body>
+<div class="stars" id="stars"></div>
+<div class="frame"></div>
+
+<header>
+  <img src="logo-badge.webp" alt="">
+  <h1 class="px out">Support the<br>Kingdom!</h1>
+  <p class="sub">Help keep the bells ringing · <span class="th">ร่วมสนับสนุนเกม</span></p>
+</header>
+
+<div class="cols">
+  <div class="tiers">
+    <div class="tier" style="--c:#d77643"><div class="badge"><b>★</b></div><div><p class="tname">Bronze Bell</p><p class="tgets">Supporter badge + <em>150 shards</em></p></div><p class="price">29฿</p></div>
+    <div class="tier" style="--c:#c0cbdc"><div class="badge"><b>★</b></div><div><p class="tname">Silver Bell</p><p class="tgets">Silver badge + <em>320 shards</em></p></div><p class="price">59฿</p></div>
+    <div class="tier" style="--c:#f8c840"><div class="badge"><b>★</b></div><div><p class="tname">Gold Bell</p><p class="tgets">Gold badge + <em>550 shards</em></p></div><p class="price">99฿</p></div>
+    <div class="tier" style="--c:#b55088"><div class="badge"><b>♛</b></div><div><p class="tname">Crown Patron</p><p class="tgets">Crown badge + <em>1,200 shards</em><br>+ your name in the credits</p></div><p class="price">199฿<small>and up</small></p></div>
+  </div>
+  <div class="pay">
+    <p class="scan px out">Scan to<br>donate</p>
+    <div class="card"><img src="qr-card.jpg" alt="PromptPay QR"></div>
+    <p class="note">Send your <b>in-game name</b> with the transfer slip to claim your badge and shards.</p>
+  </div>
+</div>
+
+<div class="fair">
+  <h2>Fair for everyone</h2>
+  <ul>
+    <li>Shards buy cosmetic skins only</li>
+    <li>No stats, no power, no pay-to-win</li>
+    <li>Every skin can be earned free by playing</li>
+    <li>Badges are a thank-you, kept forever</li>
+  </ul>
+</div>
+
+<div class="heroes">
+  <img src="1_knight.png" alt=""><img src="2_rogue.png" alt=""><img src="3_ranger.png" alt="">
+  <p class="cta px out">Play free in<br>your browser</p>
+  <img src="4_mage.png" alt=""><img src="5_cleric.png" alt=""><img src="6_tinker.png" alt="">
+</div>
+<script>
+// a few fixed pixel stars
+const s = document.getElementById('stars'); let h = '';
+for (let i = 0; i < 46; i++) { const x = (i * 197 + 53) % 1040 + 20, y = (i * 131 + 29) % 400 + 24; h += `<i style="left:${x}px;top:${y}px;opacity:${0.35 + (i % 5) * 0.13}"></i>`; }
+s.innerHTML = h;
+</script>
+</body></html>
